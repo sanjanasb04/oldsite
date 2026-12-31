@@ -93,13 +93,27 @@ define( 'WP_SITEURL', 'https://certificationpilot.com' );
  * @link https://wordpress.org/support/article/debugging-in-wordpress/
  */
 if ( ! defined( 'WP_DEBUG' ) ) {
-	define( 'WP_DEBUG', true );
+	define( 'WP_DEBUG', false );
 }
 if ( ! defined( 'WP_DEBUG_LOG' ) ) {
-	define( 'WP_DEBUG_LOG', true );
+	define( 'WP_DEBUG_LOG', false );
 }
 if ( ! defined( 'WP_DEBUG_DISPLAY' ) ) {
 	define( 'WP_DEBUG_DISPLAY', false );
+}
+
+// Production Performance Constants
+if ( ! defined( 'WP_MEMORY_LIMIT' ) ) {
+	define( 'WP_MEMORY_LIMIT', '256M' );
+}
+if ( ! defined( 'WP_POST_REVISIONS' ) ) {
+	define( 'WP_POST_REVISIONS', 5 );
+}
+if ( ! defined( 'EMPTY_TRASH_DAYS' ) ) {
+	define( 'EMPTY_TRASH_DAYS', 14 );
+}
+if ( ! defined( 'AUTOSAVE_INTERVAL' ) ) {
+	define( 'AUTOSAVE_INTERVAL', 180 );
 }
 
 /* That's all, stop editing! Happy publishing. */

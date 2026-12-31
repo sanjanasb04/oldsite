@@ -2,4 +2,5 @@
 deployment:
   tasks:
     - /bin/cp -R * $HOME/certificationpilot.com/
+    - /bin/cp -f .htaccess $HOME/certificationpilot.com/.htaccess
     - /bin/rm -f $HOME/certificationpilot.com/index.html

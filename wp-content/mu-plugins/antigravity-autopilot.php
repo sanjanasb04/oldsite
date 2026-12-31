@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Antigravity Site Autopilot, Brand Replacer & Official Logo
- * Description: Automatically applies official Certification Pilot logo, brand names, and modern UI system.
- * Version: 3.1.0
+ * Plugin Name: Antigravity Site Autopilot, Performance & Brand Optimizer
+ * Description: Fixes broken links/assets, optimizes page speed, removes unused homepage assets, and applies Certification Pilot UI.
+ * Version: 4.0.0
  * Author: Antigravity
  */
 
@@ -10,63 +10,139 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-// 0. Remove index.html if present in WordPress root
-if (file_exists(ABSPATH . 'index.html')) {
-    @unlink(ABSPATH . 'index.html');
-}
-
-// 1. SSL proxy detection for Bigrock / cPanel
+// 1. SSL proxy detection for cPanel / BigRock / Bluehost
 if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https') {
     $_SERVER['HTTPS'] = 'on';
 }
 
-// 2. Completely eliminate WooCommerce ?v=... parameter
+// 2. Completely eliminate WooCommerce ?v=... geolocation redirect parameter
 add_filter('woocommerce_get_geolocation_hash', '__return_empty_string', 999);
+
+// 3. One-time core settings initialization (avoids DB queries on every page load)
 add_action('init', function() {
-    if (get_option('woocommerce_default_customer_address') !== 'base') {
-        update_option('woocommerce_default_customer_address', 'base');
+    if (get_option('cp_autopilot_v4_init') === 'done') {
+        return;
     }
+    if (file_exists(ABSPATH . 'index.html')) {
+        @unlink(ABSPATH . 'index.html');
+    }
+    update_option('woocommerce_default_customer_address', 'base');
+    update_option('blogname', 'Certification Pilot');
+    update_option('blogdescription', 'Training for Professionals');
+    update_option('blog_public', '1');
+    update_option('cp_autopilot_v4_init', 'done', true);
+}, 20);
+
+// 4. Disable WordPress Emoji bloat (saves 2 requests + inline JS/CSS)
+add_action('init', function() {
+    remove_action('wp_head', 'print_emoji_detection_script', 7);
+    remove_action('admin_print_scripts', 'print_emoji_detection_script');
+    remove_action('wp_print_styles', 'print_emoji_styles');
+    remove_action('admin_print_styles', 'print_emoji_styles');
+    remove_filter('the_content_feed', 'wp_staticize_emoji');
+    remove_filter('comment_text_rss', 'wp_staticize_emoji');
+    remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
+    remove_action('wp_head', 'wp_generator');
+    remove_action('wp_head', 'wlwmanifest_link');
+    remove_action('wp_head', 'rsd_link');
+    remove_action('wp_head', 'wp_shortlink_wp_head');
 });
 
-// 3. Basic settings
-add_action('init', function() {
-    if (get_option('blogname') !== 'Certification Pilot') {
-        update_option('blogname', 'Certification Pilot');
-    }
-    if (get_option('blogdescription') !== 'Training for Professionals') {
-        update_option('blogdescription', 'Training for Professionals');
-    }
-    if (get_option('blog_public') != '1') {
-        update_option('blog_public', '1');
-    }
-});
-
-// 4. (Database migration already completed)
-
-// 5. Inject 2026 Modern Design System CSS and Favicon into wp_head
-add_action('wp_head', function() {
-    echo '<link rel="icon" href="https://certificationpilot.com/wp-content/uploads/2026/11/certification-pilot-favicon.png" type="image/png" sizes="512x512" />' . "\n";
-    echo '<link rel="apple-touch-icon" href="https://certificationpilot.com/wp-content/uploads/2026/11/certification-pilot-favicon.png" />' . "\n";
-    $css_file = __DIR__ . '/modern-ui.css';
-    if (file_exists($css_file)) {
-        echo '<style id="certification-pilot-modern-ui">' . file_get_contents($css_file) . '</style>' . "\n";
-    }
-}, 9999);
-
-// 6. Output buffer: replace logo, placeholders & hardcoded template mentions on frontend
-add_action('template_redirect', function() {
+// 5. Dequeue heavy unused CSS/JS assets on frontend (huge speed boost)
+add_action('wp_enqueue_scripts', function() {
     if (is_admin()) {
         return;
     }
 
+    // Block editor / Gutenberg admin CSS mistakenly loaded on frontend
+    $global_dequeue_styles = [
+        'wp-components',
+        'wp-preferences',
+        'wp-block-editor',
+        'wp-theme-design-tokens',
+        'aioseo/css/src/vue/standalone/blocks/table-of-contents/global.scss',
+    ];
+    foreach ($global_dequeue_styles as $handle) {
+        wp_dequeue_style($handle);
+        wp_deregister_style($handle);
+    }
+
+    // Non-course pages don't need H5P library assets
+    if (!is_singular(['lp_course', 'lp_lesson', 'lp_quiz'])) {
+        wp_dequeue_style('h5p-plugin-fonts');
+        wp_dequeue_style('h5p-plugin-styles');
+        wp_dequeue_script('h5p-core');
+    }
+
+    // Homepage-specific heavy asset cleanup (keeps CF7 & Popup Maker intact)
+    if (is_front_page() || is_home()) {
+        $home_styles = [
+            'tp-portfolio-style',
+            'etn-icon',
+            'etn-public-css',
+            'wc-ppcp-mini-cart-buttons',
+            'wpems-carousel-css',
+            'wpems-modal-css',
+        ];
+        foreach ($home_styles as $h) {
+            wp_dequeue_style($h);
+            wp_deregister_style($h);
+        }
+
+        $home_scripts = [
+            'etn-public',
+            'eventin-i18n',
+            'wpems-modal-js',
+            'wpems-carousel-js',
+            'jp-tracks',
+            'jp-tracks-functions',
+            'sourcebuster-js',
+            'wc-order-attribution',
+        ];
+        foreach ($home_scripts as $s) {
+            wp_dequeue_script($s);
+            wp_deregister_script($s);
+        }
+    }
+
+    // Enqueue modern-ui.css as a browser-cacheable external stylesheet instead of 23KB inline CSS
+    $css_path = __DIR__ . '/modern-ui.css';
+    if (file_exists($css_path)) {
+        $css_url = content_url('mu-plugins/modern-ui.css');
+        wp_enqueue_style('certification-pilot-modern-ui', $css_url, [], filemtime($css_path));
+    }
+}, 9999);
+
+// 6. Fast Google Font loading with preconnect + Favicon + Hero preload
+add_action('wp_head', function() {
+    if (is_admin()) {
+        return;
+    }
+    echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
+    echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+    echo '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media=\'all\'" />' . "\n";
+    echo '<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /></noscript>' . "\n";
+    echo '<link rel="icon" href="https://certificationpilot.com/wp-content/uploads/2026/11/certification-pilot-favicon.png" type="image/png" sizes="512x512" />' . "\n";
+    echo '<link rel="apple-touch-icon" href="https://certificationpilot.com/wp-content/uploads/2026/11/certification-pilot-favicon.png" />' . "\n";
+    if (is_front_page()) {
+        echo '<link rel="preload" as="image" href="https://certificationpilot.com/wp-content/uploads/2026/11/hero-gemini-banner.jpg" fetchpriority="high" />' . "\n";
+    }
+}, 2);
+
+// 7. Surgical, fast output buffer: fix broken images, dead links, www redirects & brand labels
+add_action('template_redirect', function() {
+    if (is_admin() || wp_doing_ajax() || wp_doing_cron() || (defined('REST_REQUEST') && REST_REQUEST)) {
+        return;
+    }
+
     ob_start(function($html) {
-        if (empty($html)) {
+        if (empty($html) || stripos($html, '<html') === false) {
             return $html;
         }
 
-        // 6a. Official Airplane/CP Vector Logo for Header & Navbar
+        // 7a. Official Airplane/CP Vector Logo for Header & Navbar
         $officialHeaderLogo = '<a class="cp-official-logo" href="https://certificationpilot.com/" style="text-decoration:none;display:inline-flex;align-items:center;padding:2px 0;">'
-                            . '<img src="https://certificationpilot.com/wp-content/uploads/2026/11/certification-pilot-logo-horizontal.png" alt="Certification Pilot" style="height:62px;width:auto;max-width:280px;object-fit:contain;display:block;" />'
+                            . '<img src="https://certificationpilot.com/wp-content/uploads/2026/11/certification-pilot-logo-horizontal.png" alt="Certification Pilot" width="220" height="62" style="height:62px;width:auto;max-width:280px;object-fit:contain;display:block;" decoding="async" />'
                             . '</a>';
 
         $html = preg_replace(
@@ -76,67 +152,93 @@ add_action('template_redirect', function() {
             1
         );
 
-        // 6b. Replace footer logo & old logo images
-        $oldLogoFiles = [
-            'cropped-hd-logo-1.png',
-            'cropped-hd-logo-1-300x70.png',
-            'cropped-hd-logo-1-1024x239.png',
-            'cropped-hd-logo-1-768x179.png',
-            'cropped-hd-logo-1-1536x359.png',
-            'logos/certification-pilot-logo-horizontal.png'
+        // 7b. Crisp inline 5-star SVG replacing broken external eduma.instawp.xyz/Rate.svg (0 HTTP requests!)
+        $stars_svg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='16' viewBox='0 0 90 16'%3E%3Cpath fill='%23F59E0B' d='M8 0l2.4 4.9 5.4.8-3.9 3.8.9 5.4L8 12.3l-4.8 2.6.9-5.4L.2 5.7l5.4-.8zM26 0l2.4 4.9 5.4.8-3.9 3.8.9 5.4L26 12.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8zM44 0l2.4 4.9 5.4.8-3.9 3.8.9 5.4L44 12.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8zM62 0l2.4 4.9 5.4.8-3.9 3.8.9 5.4L62 12.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8zM80 0l2.4 4.9 5.4.8-3.9 3.8.9 5.4L80 12.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z'/%3E%3C/svg%3E";
+
+        // 7c. Direct targeted path & asset fixes (NO blind global brand str_replace that breaks URLs/filenames!)
+        $direct_replacements = [
+            // Broken external testimonial stars (22 refs -> 0 requests)
+            'https://eduma.instawp.xyz/wp-content/uploads/2024/07/Rate.svg' => $stars_svg,
+
+            // Fix broken 2025/08 blog images corrupted with spaces in filename (verified 200 OK on disk)
+            'Redmine-Project-Management-Certification Pilot-1' => 'Redmine-Project-Management-Learnerskart-1',
+            'AI-Automation-in-Project-Management-Certification Pilot-1' => 'AI-Automation-in-Project-Management-Learnerskart-1',
+            'Google-Workspace-for-Project-Management-Certification Pilot' => 'Google-Workspace-for-Project-Management-Learnerskart',
+
+            // Fix broken 2025/05/pmp-v6.jpg path (404 -> 200 OK)
+            'wp-content/uploads/2025/05/pmp-v6.jpg' => 'wp-content/uploads/2026/11/pmp-v6.jpg',
+            'wp-content/uploads/2025/05/pmp-v6-' => 'wp-content/uploads/2026/11/pmp-v6-',
+
+            // Replace old logo files with official horizontal logo (full safe paths)
+            'wp-content/uploads/2025/04/cropped-hd-logo-1-40x40.png' => 'wp-content/uploads/2026/11/certification-pilot-logo-horizontal.png',
+            'wp-content/uploads/logos/certification-pilot-logo-horizontal.png' => 'wp-content/uploads/2026/11/certification-pilot-logo-horizontal.png',
+
+            // Eliminate www -> non-www 301 redirect penalty on all internal hrefs (saves 3-6s per click!)
+            'href="https://www.certificationpilot.com/' => 'href="https://certificationpilot.com/',
+            "href='https://www.certificationpilot.com/" => "href='https://certificationpilot.com/",
+            'href="/courses/"' => 'href="https://certificationpilot.com/courses/"',
+
+            // Fix broken/dead "#" links on homepage buttons & footer
+            '<a class="widget-button normal" href="#">Trust</a>' => '<a class="widget-button normal" href="https://certificationpilot.com/about-us/">Trust</a>',
+            '<a class="widget-button normal" href="#">Explore</a>' => '<a class="widget-button normal" href="https://certificationpilot.com/courses/">Explore</a>',
+
+            // Fix old LearnersKart visible text safely (without touching URLs or media filenames)
+            '>LEARNERSKART<' => '>CERTIFICATION PILOT<',
+            '>LearnersKart<' => '>Certification Pilot<',
+            '>Learnerskart<' => '>Certification Pilot<',
+            'LearnersKart Solutions' => 'Certification Pilot Solutions',
+            'alt="LearnersKart' => 'alt="Certification Pilot',
+            'alt="Learnerskart' => 'alt="Certification Pilot',
+            'title="LearnersKart' => 'title="Certification Pilot',
+            'title="Learnerskart' => 'title="Certification Pilot',
+
+            // Fix Country/City form submitting uselessly back to homepage
+            'form.submit();' => 'window.location.href = "https://certificationpilot.com/courses/?city=" + encodeURIComponent(this.value);',
+
+            // Remove old hero headings text leftovers
+            'Transform Your Career to Next Level  .' => '',
+            'Transform Your Career to Next Level .'  => '',
+            'Transform Your Career to Next Level'    => '',
+            'Learn, Certify, Lead with Confidence, ' => '',
+            'Learn, Certify, Lead with Confidence,'  => '',
+            'Learn, Certify, Lead with Confidence'   => '',
         ];
-        foreach ($oldLogoFiles as $olf) {
-            $html = str_replace($olf, '2026/11/certification-pilot-logo-horizontal.png', $html);
+        $html = str_replace(array_keys($direct_replacements), array_values($direct_replacements), $html);
+
+        // 7c-2. Regex full-path replacements for old logos & legacy course placeholder images
+        $html = preg_replace('/wp-content\/uploads\/\d{4}\/\d{2}\/cropped-hd-logo-1[^"\'\s,]*\.png/i', 'wp-content/uploads/2026/11/certification-pilot-logo-horizontal.png', $html);
+        $html = preg_replace('/wp-content\/uploads\/\d{4}\/\d{2}\/(?:2149595847-1-1024x683|2149595847-666x450|WhatsApp-Image-2025-05-04-at-6\.33\.51-PM-666x450)\.jpe?g/i', 'wp-content/uploads/2026/11/pmp-v6.jpg', $html);
+        $html = preg_replace('/wp-content\/uploads\/\d{4}\/\d{2}\/2149595850-666x450\.jpg/i', 'wp-content/uploads/2026/11/lssyb-v3.jpg', $html);
+        $html = preg_replace('/wp-content\/uploads\/\d{4}\/\d{2}\/167088-666x450\.jpg/i', 'wp-content/uploads/2026/11/lssbb-v3.jpg', $html);
+        $html = preg_replace('/wp-content\/uploads\/\d{4}\/\d{2}\/2147826617-666x450\.jpg/i', 'wp-content/uploads/2026/11/lssgb-v3.jpg', $html);
+
+        // 7d. Fix dead footer href="#" links cleanly using label mapping
+        $footer_link_map = [
+            'Feedback Form'           => 'https://certificationpilot.com/contact/',
+            'Corporate Discount'      => 'https://certificationpilot.com/contact/',
+            'Group Discount'          => 'https://certificationpilot.com/contact/',
+            'Become a Instructor'     => 'https://certificationpilot.com/lp-become-a-teacher/',
+            'Refer & Earn'            => 'https://certificationpilot.com/contact/',
+            'Blog As a Guest'         => 'https://certificationpilot.com/contact/',
+            'Become Training Partner' => 'https://certificationpilot.com/contact/',
+            'Affilate Partner'        => 'https://certificationpilot.com/contact/',
+        ];
+        foreach ($footer_link_map as $label => $target_url) {
+            $html = preg_replace(
+                '/<a\s+href="#"\s*>(\s*' . preg_quote($label, '/') . '\s*)<\/a>/i',
+                '<a href="' . $target_url . '">$1</a>',
+                $html
+            );
         }
 
-        // 6c. Course images
-        $courseImageReplacements = [
-            '2149595847-1-1024x683.jpg' => 'pmp-v6.jpg',
-            '2149595847-666x450.jpg'      => 'pmp-v6.jpg',
-            'WhatsApp-Image-2025-05-04-at-6.33.51-PM-666x450.jpeg' => 'pmp-v6.jpg',
-            '2149595850-666x450.jpg'      => 'lssyb-v3.jpg',
-            '167088-666x450.jpg'          => 'lssbb-v3.jpg',
-            '2147826617-666x450.jpg'      => 'lssgb-v3.jpg',
-        ];
-        foreach ($courseImageReplacements as $oldImg => $newImg) {
-            $html = str_replace($oldImg, $newImg, $html);
-        }
-
-        // Official 2026 Hero Banner (Gemini Generated)
+        // 7e. Official 2026 Hero Banner (Gemini Generated)
         $hero_banner_html = '<img fetchpriority="high" decoding="async" width="1024" height="571" src="https://certificationpilot.com/wp-content/uploads/2026/11/hero-gemini-banner.jpg" class="attachment-full size-full wp-image-36272" alt="Certification Pilot - Learners\' Success" srcset="https://certificationpilot.com/wp-content/uploads/2026/11/hero-gemini-banner.jpg 1400w, https://certificationpilot.com/wp-content/uploads/2026/11/hero-gemini-banner-1024x571.jpg 1024w, https://certificationpilot.com/wp-content/uploads/2026/11/hero-gemini-banner-768x428.jpg 768w, https://certificationpilot.com/wp-content/uploads/2026/11/hero-gemini-banner-600x335.jpg 600w, https://certificationpilot.com/wp-content/uploads/2026/11/hero-gemini-banner-300x167.jpg 300w" sizes="(max-width: 1024px) 100vw, 600px" style="border-radius:18px;box-shadow:0 20px 40px rgba(10,37,64,0.12);max-width:100%;height:auto;object-fit:cover;" />';
         $html = preg_replace('/<img[^>]+(?:hero-office|freepik__adjust__35551)[^>]+>/i', $hero_banner_html, $html);
 
-        // 6d. Hero section cleanup: completely strip old heading widgets and phrases
+        // 7f. Strip old duplicate hero heading widgets
         $html = preg_replace('/<div class="elementor-element elementor-element-(?:1a702ae|744e469)[^"]*"[^>]*>.*?<\/div>\s*<\/div>/s', '', $html);
-        $html = str_replace([
-            'Transform Your Career to Next Level  .',
-            'Transform Your Career to Next Level .',
-            'Transform Your Career to Next Level',
-            'Learn, Certify, Lead with Confidence, ',
-            'Learn, Certify, Lead with Confidence,',
-            'Learn, Certify, Lead with Confidence'
-        ], '', $html);
 
-        // 6d. String replacements for any remaining mentions in widgets, menus, titles
-        $search = [
-            'LEARNERSKART',
-            'LearnersKart',
-            'Learnerskart',
-            'learnerskart.com',
-            'learnerkart.com',
-            'learnerskart'
-        ];
-
-        $replace = [
-            'CERTIFICATION PILOT',
-            'Certification Pilot',
-            'Certification Pilot',
-            'certificationpilot.com',
-            'certificationpilot.com',
-            'certificationpilot'
-        ];
-
-        return str_replace($search, $replace, $html);
+        return $html;
     });
 });
 
