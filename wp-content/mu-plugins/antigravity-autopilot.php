@@ -43,16 +43,21 @@ add_action('init', function() {
         return;
     }
     $code = 'LEARN' . $year;
-    if (!wc_get_coupon_id_by_code($code)) {
-        $coupon = new WC_Coupon();
-        $coupon->set_code($code);
-        $coupon->set_discount_type('percent');
-        $coupon->set_amount(10);
-        $coupon->set_description('New Year Offer ' . $year . ' - 10% OFF all training courses');
-        $coupon->set_individual_use(false);
-        $coupon->save();
-    }
+    // Set guard first so a slow/timed-out request can never retry-loop
     update_option('cp_auto_coupon_year', $year, true);
+    try {
+        if (!wc_get_coupon_id_by_code($code)) {
+            $coupon = new WC_Coupon();
+            $coupon->set_code($code);
+            $coupon->set_discount_type('percent');
+            $coupon->set_amount(10);
+            $coupon->set_description('New Year Offer ' . $year . ' - 10% OFF all training courses');
+            $coupon->set_individual_use(false);
+            $coupon->save();
+        }
+    } catch (\Throwable $e) {
+        // Silently skip so frontend never breaks
+    }
 }, 25);
 
 // 4. Disable WordPress Emoji bloat (saves 2 requests + inline JS/CSS)
