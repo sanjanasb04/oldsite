@@ -1,50 +1,57 @@
 /**
- * Certification Pilot - 2026 Modern Design System & UI Overhaul
- * Premium EdTech Aesthetics: Glassmorphism, Micro-interactions, Ultra-clean Typography
- * Note: Google Font is loaded via non-blocking <link> with preconnect in antigravity-autopilot.php
+ * Certification Pilot - v5.0 Modern EdTech Design System (LearnersKart Reference)
+ * Clean SaaS Aesthetics, Full Dark Navy Footer, Instant First Paint, Zero Layout Bugs
  */
 
 :root {
   --cp-primary: #0284c7;
   --cp-primary-hover: #0369a1;
-  --cp-primary-gradient: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  --cp-primary-gradient: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  --cp-accent-amber: #f59e0b;
+  --cp-accent-amber-hover: #d97706;
+  --cp-accent-orange: #ea580c;
   --cp-secondary: #0f172a;
+  --cp-navy-dark: #0b1120;
+  --cp-navy-surface: #111827;
+  --cp-navy-border: rgba(148, 163, 184, 0.16);
   --cp-accent: #38bdf8;
   --cp-accent-green: #10b981;
   --cp-surface: #ffffff;
   --cp-surface-subtle: #f8fafc;
-  --cp-border: rgba(226, 232, 240, 0.85);
-  --cp-border-hover: rgba(2, 132, 199, 0.35);
+  --cp-border: rgba(226, 232, 240, 0.9);
+  --cp-border-hover: rgba(2, 132, 199, 0.4);
   --cp-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-  --cp-shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-  --cp-shadow-lg: 0 20px 45px -10px rgba(15, 23, 42, 0.1), 0 10px 20px -8px rgba(15, 23, 42, 0.04);
-  --cp-shadow-glow: 0 8px 24px rgba(2, 132, 199, 0.35);
+  --cp-shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  --cp-shadow-lg: 0 20px 45px -10px rgba(15, 23, 42, 0.12), 0 10px 20px -8px rgba(15, 23, 42, 0.04);
   --cp-radius-sm: 10px;
   --cp-radius-md: 16px;
-  --cp-radius-lg: 24px;
+  --cp-radius-lg: 22px;
   --cp-radius-full: 9999px;
   --cp-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 /* ==========================================================================
-   Global Base & Typography
+   Global Base & Instant Visibility (eliminates blank white Elementor gaps!)
    ========================================================================== */
 html, body {
   font-family: var(--cp-font) !important;
   color: #334155;
-  background-color: #fafbfc;
+  background-color: #ffffff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   letter-spacing: -0.01em;
+}
+
+.elementor-invisible {
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
 h1, h2, h3, h4, h5, h6,
 .sc_heading .title,
 .elementor-heading-title {
   font-family: var(--cp-font) !important;
-  color: var(--cp-secondary) !important;
   letter-spacing: -0.025em;
-  font-weight: 700;
 }
 
 ::selection {
@@ -52,95 +59,152 @@ h1, h2, h3, h4, h5, h6,
   color: #ffffff;
 }
 
-/* Custom Minimal Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: var(--cp-radius-full);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+/* ==========================================================================
+   Top Announcement Bar (Full-Width LearnersKart Gradient Style!)
+   ========================================================================== */
+.elementor-14400 .elementor-element.elementor-element-bba25e1 {
+  background: linear-gradient(90deg, #d97706 0%, #0d9488 48%, #0284c7 100%) !important;
+  padding: 6px 16px !important;
+  min-height: 44px !important;
+  position: relative !important;
 }
 
-/* ==========================================================================
-   Top Announcement Bar (.yellowTopHeader)
-   ========================================================================== */
+.elementor-14400 .elementor-element.elementor-element-bba25e1 > .e-con-inner {
+  max-width: 1360px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 14px !important;
+  padding: 0 36px 0 0 !important;
+}
+
+.elementor-14400 .elementor-element.elementor-element-ec69adc,
 .yellowTopHeader,
 div[class*="yellowTopHeader"] {
-  background: linear-gradient(135deg, #0b1329 0%, #1e293b 50%, #0f172a 100%) !important;
-  color: #f1f5f9 !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-  padding: 8px 0 !important;
-  font-size: 13.5px !important;
+  background: transparent !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: auto !important;
+  max-width: 100% !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+.yellowTopHeader > .elementor-widget-container {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
 .yellowTopHeader a {
-  color: #38bdf8 !important;
-  font-weight: 600;
-  text-decoration: underline;
-  transition: color 0.2s ease;
+  color: #fef08a !important;
+  font-weight: 700 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+  transition: opacity 0.2s ease;
 }
 
 .yellowTopHeader a:hover {
-  color: #7dd3fc !important;
+  opacity: 0.85;
 }
 
-/* Code Badge */
-.yellowTopHeader code,
-.yellowTopHeader b,
-.yellowTopHeader strong {
-  background: rgba(56, 189, 248, 0.15) !important;
-  color: #38bdf8 !important;
-  border: 1px dashed rgba(56, 189, 248, 0.6) !important;
-  padding: 2px 8px !important;
-  border-radius: var(--cp-radius-full) !important;
-  font-size: 12px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.5px !important;
-}
-
-/* Location Select Dropdowns in Header */
-.yellowTopHeader select {
-  background: rgba(255, 255, 255, 0.1) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  border-radius: var(--cp-radius-sm) !important;
-  padding: 4px 12px !important;
-  font-size: 13px !important;
-  outline: none !important;
-  transition: all 0.2s ease;
-}
-
-.yellowTopHeader select:focus {
-  border-color: var(--cp-accent) !important;
-  background: rgba(255, 255, 255, 0.18) !important;
-}
-
-.yellowTopHeader select option {
-  background: #1e293b;
+.cp-promo-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.22);
   color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 6px;
+  padding: 1px 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin: 0 2px;
+}
+
+/* Country / City Selects - Crisp Readable Glass Pills */
+.elementor-element-1997676 #locationForm {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+
+.elementor-element-1997676 select,
+.elementor-element-bba25e1 select {
+  background: rgba(15, 23, 42, 0.35) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 9999px !important;
+  padding: 4px 14px !important;
+  height: 30px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  font-family: var(--cp-font) !important;
+  cursor: pointer !important;
+  outline: none !important;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.elementor-element-1997676 select:hover,
+.elementor-element-1997676 select:focus {
+  background: rgba(15, 23, 42, 0.55) !important;
+  border-color: #ffffff !important;
+}
+
+.elementor-element-1997676 select option {
+  background: #0f172a !important;
+  color: #ffffff !important;
+}
+
+/* Dismiss button on top bar */
+.cp-topbar-close {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 23, 42, 0.22);
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.cp-topbar-close:hover {
+  background: rgba(15, 23, 42, 0.5);
 }
 
 /* ==========================================================================
-   Header & Sticky Navigation (Fast, Click-Safe Glassmorphic Bar)
+   Header & Pill Navigation (LearnersKart SaaS Style!)
    ========================================================================== */
 .thim-ekit__header {
   position: sticky !important;
   top: 0 !important;
   z-index: 999 !important;
-  background: rgba(255, 255, 255, 0.97) !important;
+  background: rgba(255, 255, 255, 0.98) !important;
   border-bottom: 1px solid var(--cp-border) !important;
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05) !important;
-  transition: box-shadow 0.25s ease;
+  box-shadow: 0 2px 16px rgba(15, 23, 42, 0.05) !important;
 }
 
-/* Ensure dropdowns, search modal, and login popup always sit above sticky header */
+.thim-ekit__header .e-con,
+.thim-ekit__header .e-con-inner,
+.elementor-widget-thim-ekits-nav-menu,
+.elementor-widget-thim-ekits-nav-menu > .elementor-widget-container {
+  overflow: visible !important;
+}
+
 .thim-ekits-menu__dropdown,
 .thim-ekits-menu__nav .sub-menu,
 .mfp-wrap,
@@ -151,539 +215,657 @@ div[class*="yellowTopHeader"] {
   z-index: 10050 !important;
 }
 
-/* Prevent accidental clipping of dropdown menus */
-.thim-ekit__header .e-con,
-.thim-ekit__header .e-con-inner,
-.elementor-widget-thim-ekits-nav-menu,
-.elementor-widget-thim-ekits-nav-menu > .elementor-widget-container {
-  overflow: visible !important;
-}
-
-/* Logo Styling */
-.elementor-widget-thim-ekits-site-logo,
-.elementor-widget-icon a.elementor-icon {
-  display: inline-flex !important;
+/* Desktop Nav Links */
+.thim-ekits-menu__nav {
+  display: flex !important;
   align-items: center !important;
-  transition: transform 0.25s ease;
+  gap: 6px !important;
 }
 
-.elementor-widget-icon a.elementor-icon:hover {
-  transform: translateY(-1px);
-}
-
-/* Menu Items */
 .thim-ekits-menu__nav > li > a.thim-ekits-menu__nav-link,
 .navbar-main-menu > li > a {
   font-family: var(--cp-font) !important;
-  font-size: 14.5px !important;
+  font-size: 13.5px !important;
   font-weight: 600 !important;
-  color: #334155 !important;
-  padding: 8px 14px !important;
-  border-radius: var(--cp-radius-sm) !important;
-  letter-spacing: -0.01em !important;
+  color: #1e293b !important;
+  padding: 8px 13px !important;
+  border-radius: 9999px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
   transition: all 0.2s ease !important;
 }
 
 .thim-ekits-menu__nav > li > a.thim-ekits-menu__nav-link:hover,
 .navbar-main-menu > li > a:hover {
   color: var(--cp-primary) !important;
-  background: rgba(2, 132, 199, 0.07) !important;
+  background: rgba(2, 132, 199, 0.08) !important;
 }
 
-/* Dropdown Menu */
+/* LearnersKart-style "All Courses" Blue Pill */
+.thim-ekits-menu__nav > li.menu-item-29227 > a.thim-ekits-menu__nav-link {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  padding: 9px 18px !important;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28) !important;
+}
+
+.thim-ekits-menu__nav > li.menu-item-29227 > a.thim-ekits-menu__nav-link:hover {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Subtle Home Accent Pill (matches LearnersKart visual rhythm) */
+.thim-ekits-menu__nav > li.menu-item-29228 > a.thim-ekits-menu__nav-link {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%) !important;
+  color: #ffffff !important;
+  padding: 9px 16px !important;
+  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.24) !important;
+}
+
+.thim-ekits-menu__nav > li.menu-item-29228 > a.thim-ekits-menu__nav-link:hover {
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important;
+  color: #ffffff !important;
+}
+
+/* Dropdown Menus */
 .thim-ekits-menu__dropdown,
 .sub-menu {
   background: #ffffff !important;
   border: 1px solid var(--cp-border) !important;
-  border-radius: var(--cp-radius-md) !important;
+  border-radius: 14px !important;
   box-shadow: var(--cp-shadow-lg) !important;
-  padding: 10px !important;
+  padding: 8px !important;
 }
 
 .thim-ekits-menu__dropdown li a,
 .sub-menu li a {
   font-family: var(--cp-font) !important;
-  font-size: 14px !important;
+  font-size: 13.5px !important;
   font-weight: 500 !important;
-  color: #475569 !important;
-  padding: 9px 16px !important;
+  color: #334155 !important;
+  padding: 9px 14px !important;
   border-radius: 8px !important;
-  transition: all 0.2s ease !important;
+  transition: all 0.18s ease !important;
 }
 
 .thim-ekits-menu__dropdown li a:hover,
 .sub-menu li a:hover {
-  background: rgba(2, 132, 199, 0.06) !important;
+  background: rgba(2, 132, 199, 0.08) !important;
   color: var(--cp-primary) !important;
-  transform: translateX(4px);
 }
 
 /* ==========================================================================
-   Header Login / Account Button - Modern Ultra-Smooth UI (2026 SaaS Design)
+   Header Auth Group: Outlined Login + Solid Blue Register (LearnersKart!)
    ========================================================================== */
 .elementor-14400 .elementor-element.elementor-element-3bff642,
 .elementor-14400 .elementor-element.elementor-element-3bff642 > .elementor-widget-container,
-.elementor-14400 .elementor-element.elementor-element-3bff642:hover > .elementor-widget-container,
 .elementor-element-3bff642,
 .elementor-element-3bff642 > .elementor-widget-container,
-.elementor-element-3bff642:hover > .elementor-widget-container,
 .elementor-widget-thim-login-popup,
-.elementor-widget-thim-login-popup > .elementor-widget-container,
-.elementor-widget-thim-login-popup:hover > .elementor-widget-container {
+.elementor-widget-thim-login-popup > .elementor-widget-container {
   background: transparent !important;
-  background-color: transparent !important;
   box-shadow: none !important;
   border: none !important;
   border-radius: 0 !important;
   padding: 0 !important;
   margin: 0 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-.thim-link-login,
-.thim-login-popup,
-.elementor-element-3bff642 .thim-link-login {
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-.elementor-14400 .elementor-element.elementor-element-3bff642 .thim-link-login a,
-.elementor-element-3bff642 .thim-link-login a,
-.elementor-widget-thim-login-popup .thim-link-login a,
-.thim-link-login a.login,
-.thim-login-popup a.login,
-.thim-ekit__header a[href*="/account/"].login,
-.thim-ekit__header a[href*="/login/"].login,
-a.button-login {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 7px !important;
-  height: 38px !important;
-  padding: 0 20px !important;
-  background: linear-gradient(135deg, #098CE9 0%, #0369a1 100%) !important;
-  color: #ffffff !important;
-  font-family: var(--cp-font, 'Urbanist', -apple-system, sans-serif) !important;
-  font-size: 13.5px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.02em !important;
-  border-radius: 9999px !important;
-  text-decoration: none !important;
-  line-height: 1 !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  box-shadow: 0 3px 10px -2px rgba(9, 140, 233, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
-  position: relative !important;
-  overflow: hidden !important;
-  cursor: pointer !important;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  -webkit-font-smoothing: antialiased !important;
-}
-
-/* User avatar icon inside Login button */
-.thim-link-login a.login::before,
-.thim-login-popup a.login::before,
-a[href*="/account/"].login::before {
-  content: "" !important;
-  display: inline-block !important;
-  width: 14px !important;
-  height: 14px !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E") !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
-  background-size: contain !important;
-  opacity: 0.9 !important;
-  transition: transform 0.25s ease !important;
-  flex-shrink: 0 !important;
-}
-
-/* Subtle gloss shine overlay */
-.thim-link-login a.login::after,
-.thim-login-popup a.login::after {
-  content: "" !important;
-  position: absolute !important;
-  top: 0 !important;
-  left: -100% !important;
-  width: 100% !important;
-  height: 100% !important;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent) !important;
-  transition: left 0.5s ease !important;
-}
-
-/* Hover state - smooth elegant lift and soft diffused shadow */
-.thim-link-login a.login:hover,
-.thim-login-popup a.login:hover,
-.thim-ekit__header a[href*="/account/"].login:hover,
-.thim-ekit__header a[href*="/login/"].login:hover,
-a.button-login:hover {
-  background: linear-gradient(135deg, #0284c7 0%, #025a8d 100%) !important;
-  transform: translateY(-1.5px) !important;
-  box-shadow: 0 6px 16px -2px rgba(9, 140, 233, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
-  color: #ffffff !important;
-}
-
-.thim-link-login a.login:hover::before,
-.thim-login-popup a.login:hover::before {
-  transform: scale(1.08) !important;
-  opacity: 1 !important;
-}
-
-.thim-link-login a.login:hover::after,
-.thim-login-popup a.login:hover::after {
-  left: 100% !important;
-}
-
-/* Active / Press state */
-.thim-link-login a.login:active,
-.thim-login-popup a.login:active {
-  transform: translateY(0.5px) scale(0.98) !important;
-  box-shadow: 0 2px 6px rgba(9, 140, 233, 0.25) !important;
-}
-
-/* Search and Cart Icons in Header */
-.thim-course-search-overlay,
-.cart-header,
-.menu-right a {
-  color: #475569 !important;
-  transition: all 0.2s ease;
-}
-
-.thim-course-search-overlay:hover,
-.cart-header:hover {
-  color: var(--cp-primary) !important;
-  transform: scale(1.08);
-}
-
-/* ==========================================================================
-   Hero Section Enhancements
-   ========================================================================== */
-.elementor-element[data-id="d723caf"],
-section.hero-section,
-.thim-hero {
-  position: relative;
-  overflow: hidden;
-}
-
-/* Gradient Keyword Highlight */
-.sc_heading .thim-color,
-.thim-color {
-  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  font-weight: 800 !important;
-}
-
-/* Primary CTA Button ("Explore Courses") */
-a.elementor-button,
-.elementor-button,
-.thim-button,
-a[href*="/courses/"].elementor-button-link {
-  background: var(--cp-primary-gradient) !important;
-  color: #ffffff !important;
-  border-radius: var(--cp-radius-md) !important;
-  padding: 14px 32px !important;
-  font-family: var(--cp-font) !important;
-  font-weight: 700 !important;
-  font-size: 15.5px !important;
-  letter-spacing: -0.01em !important;
-  box-shadow: var(--cp-shadow-glow) !important;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  border: none !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 8px !important;
 }
 
-a.elementor-button:hover,
-.elementor-button:hover,
-.thim-button:hover,
-a[href*="/courses/"].elementor-button-link:hover {
-  transform: translateY(-3px) scale(1.02) !important;
-  box-shadow: 0 12px 30px rgba(2, 132, 199, 0.45) !important;
-  color: #ffffff !important;
+.thim-link-login,
+.thim-login-popup {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
 }
 
-/* Floating Rating Card */
-.thim-ekit-testimonial__rate,
-.rating-box {
-  background: rgba(255, 255, 255, 0.94) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.9) !important;
-  border-radius: var(--cp-radius-lg) !important;
-  box-shadow: var(--cp-shadow-lg) !important;
-  transition: transform 0.3s ease;
+.elementor-14400 .elementor-element.elementor-element-3bff642 .thim-link-login a.login,
+.thim-link-login a.login,
+.thim-login-popup a.login,
+a.button-login {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 36px !important;
+  padding: 0 16px !important;
+  background: #ffffff !important;
+  color: #0284c7 !important;
+  font-family: var(--cp-font) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  border-radius: 9999px !important;
+  border: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05) !important;
+  text-decoration: none !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  transition: all 0.2s ease !important;
+}
+
+.thim-link-login a.login::before,
+.thim-login-popup a.login::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 13px !important;
+  height: 13px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230284c7' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+  flex-shrink: 0 !important;
+}
+
+.thim-link-login a.login:hover,
+.thim-login-popup a.login:hover {
+  border-color: #0284c7 !important;
+  background: #f0f9ff !important;
+  color: #0369a1 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Solid Blue Register Pill */
+.cp-register-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 36px !important;
+  padding: 0 18px !important;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  font-family: var(--cp-font) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  border-radius: 9999px !important;
+  text-decoration: none !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28) !important;
+  transition: all 0.2s ease !important;
+}
+
+.cp-register-btn:hover {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.36) !important;
+}
+
+@media (max-width: 1100px) {
+  .cp-register-btn {
+    display: none !important;
+  }
 }
 
 /* ==========================================================================
-   Feature Trust Badges (Guaranteed training, Industry Experts, High Pass)
+   Hero Section - Clean LearnersKart Split SaaS Design
    ========================================================================== */
-.elementor-widget-icon-box,
-.smicon-box,
-.boxes-icon {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+.elementor-element-9757aa5 {
+  background: radial-gradient(circle at 82% 20%, rgba(14, 165, 233, 0.11) 0%, rgba(255, 255, 255, 0) 48%),
+              linear-gradient(180deg, #f8fbff 0%, #ffffff 100%) !important;
+  padding-top: 44px !important;
+  padding-bottom: 52px !important;
 }
 
-.elementor-element-c288547 .e-con,
-.elementor-widget-icon-box .wrapper-box-icon {
+.cp-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+  border-radius: 9999px;
+  padding: 5px 14px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.elementor-element-6df0924 .title,
+.elementor-element-6df0924 h1 {
+  font-family: var(--cp-font) !important;
+  font-size: clamp(32px, 4.1vw, 48px) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.03em !important;
+  color: #0f172a !important;
+  margin: 0 0 14px !important;
+}
+
+.cp-hero-highlight {
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cp-hero-subcopy {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #475569;
+  max-width: 500px;
+  margin: 0 0 24px;
+}
+
+.cp-hero-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Primary Hero CTA (LearnersKart Gold/Amber Pop!) */
+.elementor-element-30d7dc3 a.widget-button {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+  padding: 13px 26px !important;
+  font-family: var(--cp-font) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  border: none !important;
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.34) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  transition: all 0.22s ease !important;
+}
+
+.elementor-element-30d7dc3 a.widget-button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 26px rgba(217, 119, 6, 0.42) !important;
+}
+
+.cp-hero-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  background: #ffffff;
+  color: #0f172a !important;
+  font-family: var(--cp-font);
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  text-decoration: none !important;
+  transition: all 0.22s ease;
+}
+
+.cp-hero-secondary-btn:hover {
+  border-color: #0284c7;
+  color: #0284c7 !important;
+  transform: translateY(-2px);
+}
+
+/* Hero Image & Floating Rating Badge (Cleanly placed at Top-Left!) */
+.elementor-element-099305c img {
+  border-radius: 20px !important;
+  box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.14) !important;
+  max-width: 100% !important;
+  height: auto !important;
+  display: block !important;
+}
+
+.elementor-element-cc4a829 {
+  top: 16px !important;
+  left: -18px !important;
+  bottom: auto !important;
+  padding: 8px 14px !important;
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, 0.97) !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12) !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  max-width: fit-content !important;
+}
+
+.elementor-element-d59db86 .elementor-heading-title {
+  background: #dcfce7 !important;
+  color: #15803d !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  padding: 4px 10px !important;
+  border-radius: 8px !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+}
+
+.elementor-element-92da071 .title {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin: 0 0 2px !important;
+  line-height: 1.2 !important;
+}
+
+.elementor-element-92da071 .sub-heading p {
+  font-size: 11px !important;
+  color: #64748b !important;
+  margin: 0 !important;
+  line-height: 1.2 !important;
+}
+
+@media (max-width: 767px) {
+  .elementor-element-cc4a829 {
+    left: 10px !important;
+    top: 10px !important;
+  }
+}
+
+/* Remove old leftover hero widgets */
+.elementor-element-1a702ae,
+.elementor-element-744e469 {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Feature Cards, Course Cards & Blog Cards
+   ========================================================================== */
+.elementor-element-c288547 .e-con {
   background: #ffffff !important;
   border: 1px solid var(--cp-border) !important;
-  border-radius: var(--cp-radius-md) !important;
+  border-radius: 16px !important;
   box-shadow: var(--cp-shadow-sm) !important;
-  padding: 24px 20px !important;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  padding: 20px !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
 }
 
-.elementor-element-c288547 .e-con:hover,
-.elementor-widget-icon-box .wrapper-box-icon:hover {
-  transform: translateY(-5px) !important;
+.elementor-element-c288547 .e-con:hover {
+  transform: translateY(-4px) !important;
   box-shadow: var(--cp-shadow-md) !important;
   border-color: var(--cp-border-hover) !important;
 }
 
-/* Icon Bubble */
-.boxes-icon,
-.elementor-icon-box-icon,
-.elementor-view-stacked .elementor-icon {
-  background: rgba(2, 132, 199, 0.08) !important;
-  border-radius: 14px !important;
-  padding: 12px !important;
-  color: var(--cp-primary) !important;
-  fill: var(--cp-primary) !important;
-  transition: all 0.3s ease !important;
-}
-
-.elementor-widget-icon-box:hover .boxes-icon {
-  background: var(--cp-primary) !important;
-  color: #ffffff !important;
-  transform: scale(1.08);
-}
-
-/* ==========================================================================
-   Course Cards & Grids
-   ========================================================================== */
 .course-item,
-.thim-course-grid .course-grid-3,
 .thim-ekits-course__inner,
+.elementor-22044 .e-con-parent,
 .lp-archive-courses .course-item {
-  background: #ffffff !important;
-  border: 1px solid var(--cp-border) !important;
-  border-radius: var(--cp-radius-md) !important;
-  box-shadow: var(--cp-shadow-sm) !important;
+  border-radius: 16px !important;
   overflow: hidden !important;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
 }
 
 .course-item:hover,
 .thim-ekits-course__inner:hover,
 .lp-archive-courses .course-item:hover {
-  transform: translateY(-6px) !important;
+  transform: translateY(-5px) !important;
   box-shadow: var(--cp-shadow-lg) !important;
-  border-color: var(--cp-border-hover) !important;
 }
 
-/* Course Image Zoom */
-.course-thumbnail img,
-.thim-course-thumbnail img {
-  border-radius: 14px 14px 0 0 !important;
-  transition: transform 0.4s ease !important;
+/* Fix double dropdown arrow on /courses/ sort select */
+.thim-course-order select,
+.learn-press-courses-header select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  padding-right: 34px !important;
 }
 
-.course-item:hover .course-thumbnail img,
-.thim-course-grid .course-item:hover .thim-course-thumbnail img {
-  transform: scale(1.04) !important;
-}
-
-/* Badges on Courses */
-.course-item .badge,
-.term-best-seller,
-.course-badge {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
-  color: #ffffff !important;
-  border-radius: var(--cp-radius-full) !important;
-  padding: 4px 12px !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.5px !important;
-  text-transform: uppercase !important;
-  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3) !important;
-}
-
-/* Price Display */
-.course-price,
-.price {
-  color: var(--cp-primary) !important;
-  font-weight: 800 !important;
-  font-size: 18px !important;
+/* Clean Blog Card Images */
+.thim-ekits-post__thumbnail img,
+.post-item img {
+  object-fit: cover !important;
+  border-radius: 12px 12px 0 0 !important;
 }
 
 /* ==========================================================================
-   Accreditation & Partner Logos
+   Testimonials Slider - Push Arrows OUTSIDE Cards (Zero Text Overlap!)
    ========================================================================== */
-.swiper-slide img.swiper-slide-image,
-.thim-client-logo img {
-  filter: grayscale(100%) opacity(0.65) !important;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-
-.swiper-slide:hover img.swiper-slide-image,
-.thim-client-logo:hover img {
-  filter: grayscale(0%) opacity(1) !important;
-  transform: scale(1.08) !important;
-}
-
-/* ==========================================================================
-   Testimonials Slider
-   ========================================================================== */
-.thim-ekits-testimonial__client,
-.thim-testimonial-slider {
+.thim-slider-nav {
   background: #ffffff !important;
-  border: 1px solid var(--cp-border) !important;
-  border-radius: var(--cp-radius-lg) !important;
-  box-shadow: var(--cp-shadow-md) !important;
-  padding: 28px !important;
-  transition: all 0.3s ease;
-}
-
-.thim-ekits-testimonial__client:hover {
-  box-shadow: var(--cp-shadow-lg) !important;
-  border-color: var(--cp-border-hover) !important;
-}
-
-/* ==========================================================================
-   Hero "Average Rating" Floating Badge - Compact & Modern UI
-   ========================================================================== */
-.elementor-element-cc4a829 {
-  padding: 6px 14px !important;
-  border-radius: 12px !important;
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05) !important;
-  background: rgba(255, 255, 255, 0.96) !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-  border: 1px solid rgba(226, 232, 240, 0.9) !important;
-  max-width: fit-content !important;
-  gap: 10px !important;
-  display: inline-flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-}
-
-.elementor-element-d59db86 {
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-.elementor-element-d59db86 .elementor-heading-title {
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  padding: 3px 8px !important;
-  border-radius: 6px !important;
-  line-height: 1.2 !important;
-  margin: 0 !important;
-}
-
-.elementor-element-92da071 {
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-.elementor-element-92da071 .title {
-  font-size: 11.5px !important;
-  font-weight: 700 !important;
-  line-height: 1.2 !important;
-  margin-bottom: 2px !important;
-  text-transform: capitalize !important;
-  color: #1e293b !important;
-}
-
-.elementor-element-92da071 .sub-heading p {
-  font-size: 10.5px !important;
-  font-weight: 500 !important;
-  line-height: 1.2 !important;
-  margin: 0 !important;
-  color: #64748b !important;
-}
-
-/* ==========================================================================
-   Footer Overhaul
-   ========================================================================== */
-footer#colophon,
-.site-footer,
-.thim-ekit__footer {
-  background: #0f172a !important;
-  color: #94a3b8 !important;
-  border-top: 1px solid #1e293b !important;
-}
-
-footer h2,
-footer h3,
-footer h4,
-footer .widget-title,
-.thim-ekit__footer h2 {
-  color: #ffffff !important;
-  font-weight: 700 !important;
-  font-size: 17px !important;
-  letter-spacing: -0.01em !important;
-  margin-bottom: 20px !important;
-}
-
-footer a,
-.thim-ekit__footer a {
-  color: #94a3b8 !important;
-  transition: all 0.2s ease !important;
-}
-
-footer a:hover,
-.thim-ekit__footer a:hover {
-  color: var(--cp-accent) !important;
-  text-decoration: underline;
-}
-
-/* Social Media Icons in Footer */
-.thim-footer-social a,
-.footer-social a {
+  color: #0f172a !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1) !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 38px !important;
-  height: 38px !important;
-  border-radius: var(--cp-radius-full) !important;
-  background: rgba(255, 255, 255, 0.08) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  transition: all 0.25s ease !important;
+  transition: all 0.2s ease !important;
 }
 
-.thim-footer-social a:hover,
-.footer-social a:hover {
-  background: var(--cp-primary) !important;
+.thim-slider-nav:hover {
+  background: #0284c7 !important;
   color: #ffffff !important;
-  transform: translateY(-3px) !important;
-  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.4) !important;
+  border-color: #0284c7 !important;
 }
 
-/* Copyright Bottom Bar */
-.thim-copyright,
-.copyright-area {
-  background: #090e1a !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
-  color: #64748b !important;
-  font-size: 13px !important;
-  padding: 18px 0 !important;
+.thim-slider-nav.thim-slider-nav-prev {
+  left: -22px !important;
+}
+
+.thim-slider-nav.thim-slider-nav-next {
+  right: -22px !important;
+}
+
+@media (max-width: 1280px) {
+  .thim-slider-nav.thim-slider-nav-prev { left: 4px !important; }
+  .thim-slider-nav.thim-slider-nav-next { right: 4px !important; }
 }
 
 /* ==========================================================================
-   Mobile Responsive Navigation
+   Login Modal - Modern Card with Visible Close (×) & Register Link
    ========================================================================== */
+#thim-popup-login .thim-login-container {
+  position: relative !important;
+  border-radius: 20px !important;
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.35) !important;
+  overflow: hidden !important;
+}
+
+.cp-login-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  transition: all 0.2s ease;
+}
+
+.cp-login-close-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.cp-login-register-cta {
+  text-align: center;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+.cp-login-register-cta a {
+  color: #0284c7 !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+.cp-login-register-cta a:hover {
+  text-decoration: underline !important;
+}
+
+/* ==========================================================================
+   FULL DARK NAVY FOOTER (Fixes invisible headings & broken icon circles!)
+   ========================================================================== */
+footer#colophon,
+.site-footer,
+.thim-ekit__footer,
+.thim-ekit__footer__inner,
+.elementor-25589,
+.elementor-25589 > .e-con,
+.elementor-25589 .e-con.e-parent,
+.elementor-25589 .e-con.e-child,
+.elementor-element-2c06f86 {
+  background: #0b1120 !important;
+  background-color: #0b1120 !important;
+  color: #cbd5e1 !important;
+}
+
+.elementor-25589 .elementor-divider-separator,
+.thim-ekit__footer hr {
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+/* All Footer Headings Crisp White */
+.elementor-25589 h1,
+.elementor-25589 h2,
+.elementor-25589 h3,
+.elementor-25589 h4,
+.elementor-25589 h5,
+.elementor-25589 h6,
+.elementor-25589 .elementor-heading-title,
+.thim-ekit__footer h2,
+.thim-ekit__footer h3,
+.thim-ekit__footer h4,
+.thim-ekit__footer h5 {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+/* Footer Text & Links High Contrast */
+.elementor-25589 p,
+.elementor-25589 span,
+.elementor-25589 li,
+.elementor-25589 .elementor-icon-list-text,
+.elementor-25589 .heading__primary,
+.elementor-25589 .desc-icon-box {
+  color: #cbd5e1 !important;
+}
+
+.elementor-25589 a,
+.thim-ekit__footer a {
+  color: #cbd5e1 !important;
+  transition: color 0.18s ease !important;
+}
+
+.elementor-25589 a:hover,
+.thim-ekit__footer a:hover {
+  color: #38bdf8 !important;
+  text-decoration: underline !important;
+}
+
+/* Footer Contact Boxes & Quick Contact Card */
+.elementor-25589 .elementor-element-a0441fc,
+.elementor-25589 .e-con[style*="border"],
+.elementor-25589 form.wpcf7-form {
+  background: #111827 !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  border-radius: 14px !important;
+  padding: 18px !important;
+}
+
+.elementor-25589 input[type="text"],
+.elementor-25589 input[type="email"],
+.elementor-25589 input[type="tel"],
+.elementor-25589 select,
+.elementor-25589 textarea {
+  background: #1e293b !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  color: #f8fafc !important;
+  border-radius: 10px !important;
+}
+
+.elementor-25589 input::placeholder,
+.elementor-25589 textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Fix Clipped / Misaligned Footer Social & Flag Icon Circles! */
+.elementor-25589 .smicon-box.iconbox-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.elementor-25589 .boxes-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  border-radius: 50% !important;
+  background: rgba(56, 189, 248, 0.14) !important;
+  border: 1px solid rgba(56, 189, 248, 0.25) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+.elementor-25589 .boxes-icon .inner-icon,
+.elementor-25589 .boxes-icon .icon,
+.elementor-25589 .boxes-icon a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+
+.elementor-25589 .boxes-icon i,
+.elementor-25589 .boxes-icon svg {
+  color: #38bdf8 !important;
+  fill: #38bdf8 !important;
+  font-size: 15px !important;
+  margin: 0 !important;
+}
+
+.elementor-25589 .boxes-icon:hover {
+  background: #0284c7 !important;
+}
+
+.elementor-25589 .boxes-icon:hover i {
+  color: #ffffff !important;
+}
+
+/* Remove dashed gray placeholder boxes in footer */
+.elementor-25589 .e-con-child {
+  border-color: rgba(148, 163, 184, 0.15) !important;
+}
+
+/* Copyright Bottom Strip */
+.thim-copyright,
+.copyright-area {
+  background: #060a14 !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.14) !important;
+  color: #94a3b8 !important;
+  padding: 16px 0 !important;
+}
+
+/* Mobile Menu */
 @media (max-width: 991px) {
   .thim-ekits-menu__container {
     background: #ffffff !important;
@@ -691,56 +873,4 @@ footer a:hover,
     box-shadow: var(--cp-shadow-lg) !important;
     z-index: 10060 !important;
   }
-  
-  .thim-ekits-menu__mobile__close {
-    border-radius: var(--cp-radius-full) !important;
-    background: #f1f5f9 !important;
-  }
-}
-
-/* ==========================================================================
-   Homepage Hero Section Overhaul
-   ========================================================================== */
-.elementor-element-1a702ae,
-.elementor-element-744e469 {
-  display: none !important;
-  visibility: hidden !important;
-  height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-.elementor-element-6df0924 .title,
-.elementor-element-6df0924 h3,
-.elementor-element-6df0924 h1,
-.cp-hero-quote {
-  font-family: var(--cp-font) !important;
-  font-size: clamp(32px, 4.5vw, 52px) !important;
-  font-weight: 800 !important;
-  line-height: 1.2 !important;
-  letter-spacing: -0.035em !important;
-  color: var(--cp-secondary) !important;
-  margin-top: 10px !important;
-  margin-bottom: 26px !important;
-}
-
-.elementor-element-30d7dc3 {
-  margin-left: 0 !important;
-}
-
-.elementor-element-30d7dc3 .elementor-widget-container {
-  margin-left: 0 !important;
-}
-
-.elementor-element-099305c img {
-  border-radius: 20px !important;
-  box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.12), 0 10px 20px -8px rgba(15, 23, 42, 0.06) !important;
-  transition: transform 0.4s ease, box-shadow 0.4s ease !important;
-  max-width: 100% !important;
-  height: auto !important;
-}
-
-.elementor-element-099305c img:hover {
-  transform: translateY(-4px) scale(1.01) !important;
-  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.18) !important;
 }

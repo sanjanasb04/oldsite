@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Antigravity Site Autopilot, Performance & Brand Optimizer
- * Description: Fixes broken links/assets, optimizes page speed, removes unused homepage assets, and applies Certification Pilot UI.
- * Version: 4.0.0
+ * Description: Fixes broken links/assets/fonts, applies LearnersKart-grade modern UI, and optimizes page speed.
+ * Version: 5.0.0
  * Author: Antigravity
  */
 
@@ -237,6 +237,75 @@ add_action('template_redirect', function() {
 
         // 7f. Strip old duplicate hero heading widgets
         $html = preg_replace('/<div class="elementor-element elementor-element-(?:1a702ae|744e469)[^"]*"[^>]*>.*?<\/div>\s*<\/div>/s', '', $html);
+
+        // 7g. Remove leaked /home2/learngqw/public_html/ 404 font-face blocks & CORS font links
+        $html = preg_replace('/@font-face\s*\{[^}]*\/home2\/learngqw\/[^}]*\}/is', '', $html);
+        $html = preg_replace('/<link[^>]+learnerskart\.com\/wp-content\/uploads\/elementor\/google-fonts[^>]*>/i', '', $html);
+
+        // 7h. Top Bar polish: pill badge for LEARN2026 + dismiss button
+        $html = str_replace('&#8221; LEARN2026 &#8220;', '<span class="cp-promo-badge">LEARN2026</span>', $html);
+        $html = str_replace('" LEARN2026 "', '<span class="cp-promo-badge">LEARN2026</span>', $html);
+        $html = preg_replace(
+            '/(<div[^>]*elementor-element-bba25e1[^>]*>)/i',
+            '$1<button type="button" class="cp-topbar-close" aria-label="Close announcement" onclick="this.parentElement.style.display=\'none\'">&times;</button>',
+            $html,
+            1
+        );
+
+        // 7i. Header: Add solid-blue Register pill right after Login link
+        $html = preg_replace(
+            '/(<div[^>]*class="[^"]*thim-link-login[^"]*"[^>]*>.*?<a[^>]*class="[^"]*login[^"]*"[^>]*>.*?<\/a>)/is',
+            '$1<a class="cp-register-btn" href="https://certificationpilot.com/user-register/">Register</a>',
+            $html,
+            1
+        );
+
+        // 7j. Hero upgrade (preserves user quote "Certification is a key to learners' success")
+        $html = str_replace(
+            'elementor-element-1dcbe48 e-con-full animated-slow e-flex elementor-invisible',
+            'elementor-element-1dcbe48 e-con-full animated-slow e-flex',
+            $html
+        );
+        $html = str_replace(
+            '<h1 class="title">"Certification is a key to learners\' success" </h1>',
+            '<div class="cp-hero-eyebrow">&#9733; Global Professional Certifications</div>'
+            . '<h1 class="title">&ldquo;Certification is a key to <span class="cp-hero-highlight">learners\' success</span>&rdquo;</h1>'
+            . '<p class="cp-hero-subcopy">Join 18,000+ certified professionals across PMP&reg;, CAPM&reg;, PRINCE2&reg;, Lean Six Sigma &amp; Agile with live instructor-led training.</p>',
+            $html
+        );
+        $html = preg_replace(
+            '/(<a class="widget-button normal position-after" href="https:\/\/certificationpilot\.com\/courses\/"[^>]*>Explore Courses<i[^>]*><\/i><\/a>)/i',
+            '<div class="cp-hero-actions">$1<a class="cp-hero-secondary-btn" href="https://certificationpilot.com/about-us/">Learn More</a></div>',
+            $html,
+            1
+        );
+
+        // 7k. Login Modal: Add visible Close (×) button & Create Account link
+        $html = str_replace(
+            '<div class="thim-login-container">',
+            '<div class="thim-login-container"><button type="button" class="cp-login-close-btn" aria-label="Close login" onclick="var p=document.getElementById(\'thim-popup-login\');if(p){p.classList.remove(\'active\');p.classList.remove(\'show\');var e=new KeyboardEvent(\'keydown\',{key:\'Escape\',keyCode:27,bubbles:true});document.dispatchEvent(e);}">&times;</button>',
+            $html
+        );
+        $html = str_replace(
+            '</form>' . "\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t</div>",
+            '</form><div class="cp-login-register-cta">New here? <a href="https://certificationpilot.com/user-register/">Create an account &rarr;</a></div></div></div></div></div></div>',
+            $html
+        );
+        // Fallback if whitespace differs inside login modal
+        if (strpos($html, 'cp-login-register-cta') === false) {
+            $html = preg_replace(
+                '/(name="loginpopupform"[\s\S]*?<\/form>)/i',
+                '$1<div class="cp-login-register-cta">New here? <a href="https://certificationpilot.com/user-register/">Create an account &rarr;</a></div>',
+                $html,
+                1
+            );
+        }
+
+        // 7l. Update outdated copyright year & fix footer copy typo
+        $html = str_replace('© 2025 Certification Pilot', '© 2026 Certification Pilot', $html);
+        $html = str_replace('&copy; 2025 Certification Pilot', '&copy; 2026 Certification Pilot', $html);
+        $html = str_replace('Become a Instructor', 'Become an Instructor', $html);
+        $html = str_replace('Affilate Partner', 'Affiliate Partner', $html);
 
         return $html;
     });
