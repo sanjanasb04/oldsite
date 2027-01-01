@@ -33,6 +33,28 @@ add_action('init', function() {
     update_option('cp_autopilot_v4_init', 'done', true);
 }, 20);
 
+// 3b. Automatically ensure current year's 10% OFF WooCommerce coupon exists (e.g. LEARN2027) — runs once per year
+add_action('init', function() {
+    $year = wp_date('Y');
+    if (get_option('cp_auto_coupon_year') === $year) {
+        return;
+    }
+    if (!class_exists('WC_Coupon') || !function_exists('wc_get_coupon_id_by_code')) {
+        return;
+    }
+    $code = 'LEARN' . $year;
+    if (!wc_get_coupon_id_by_code($code)) {
+        $coupon = new WC_Coupon();
+        $coupon->set_code($code);
+        $coupon->set_discount_type('percent');
+        $coupon->set_amount(10);
+        $coupon->set_description('New Year Offer ' . $year . ' - 10% OFF all training courses');
+        $coupon->set_individual_use(false);
+        $coupon->save();
+    }
+    update_option('cp_auto_coupon_year', $year, true);
+}, 25);
+
 // 4. Disable WordPress Emoji bloat (saves 2 requests + inline JS/CSS)
 add_action('init', function() {
     remove_action('wp_head', 'print_emoji_detection_script', 7);
@@ -242,9 +264,20 @@ add_action('template_redirect', function() {
         $html = preg_replace('/@font-face\s*\{[^}]*\/home2\/learngqw\/[^}]*\}/is', '', $html);
         $html = preg_replace('/<link[^>]+learnerskart\.com\/wp-content\/uploads\/elementor\/google-fonts[^>]*>/i', '', $html);
 
-        // 7h. Top Bar polish: pill badge for LEARN2026 + dismiss button
-        $html = str_replace('&#8221; LEARN2026 &#8220;', '<span class="cp-promo-badge">LEARN2026</span>', $html);
-        $html = str_replace('" LEARN2026 "', '<span class="cp-promo-badge">LEARN2026</span>', $html);
+        // 7h. Top Bar polish: dynamic current year & promo code (e.g. 2027 / LEARN2027) + pill badge + working link + dismiss button
+        $cp_year = wp_date('Y');
+        $cp_code = 'LEARN' . $cp_year;
+        $html = preg_replace('/New Year Offer\s+20\d{2}!/i', 'New Year Offer ' . $cp_year . '!', $html);
+        $html = preg_replace(
+            '/(?:&#8221;|&rdquo;|&ldquo;|"|&#8220;)?\s*LEARN20\d{2}\s*(?:&#8220;|&#8221;|&rdquo;|&ldquo;|")?/i',
+            ' <span class="cp-promo-badge">' . esc_html($cp_code) . '</span> ',
+            $html
+        );
+        $html = preg_replace(
+            '/(<a[^>]+href=")https:\/\/certificationpilot\.com\/("[^>]*>\s*Find out more!\s*<\/a>)/i',
+            '$1https://certificationpilot.com/courses/$2',
+            $html
+        );
         $html = preg_replace(
             '/(<div[^>]*elementor-element-bba25e1[^>]*>)/i',
             '$1<button type="button" class="cp-topbar-close" aria-label="Close announcement" onclick="this.parentElement.style.display=\'none\'">&times;</button>',
@@ -301,9 +334,8 @@ add_action('template_redirect', function() {
             );
         }
 
-        // 7l. Update outdated copyright year & fix footer copy typo
-        $html = str_replace('© 2025 Certification Pilot', '© 2026 Certification Pilot', $html);
-        $html = str_replace('&copy; 2025 Certification Pilot', '&copy; 2026 Certification Pilot', $html);
+        // 7l. Dynamic copyright year & fix footer copy typos
+        $html = preg_replace('/(©|&copy;|&#169;)\s*20\d{2}\s+Certification Pilot/i', '$1 ' . $cp_year . ' Certification Pilot', $html);
         $html = str_replace('Become a Instructor', 'Become an Instructor', $html);
         $html = str_replace('Affilate Partner', 'Affiliate Partner', $html);
 
