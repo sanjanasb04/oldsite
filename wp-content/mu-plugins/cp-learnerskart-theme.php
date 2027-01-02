@@ -10,6 +10,10 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (file_exists(__DIR__ . '/cp-pages-ext.php')) {
+    require_once __DIR__ . '/cp-pages-ext.php';
+}
+
 // -----------------------------------------------------------------------------
 // 1. AJAX Handlers: Contact Form & Newsletter (real email delivery to info@certificationpilot.com)
 // -----------------------------------------------------------------------------
@@ -244,17 +248,129 @@ function cp_render_layout_start($title, $desc, $active = 'home') {
       </a>
 
       <nav class="cp-nav" aria-label="Primary Navigation">
-        <a class="cp-nav-link is-primary" href="<?php echo esc_url($home . 'courses/'); ?>"><?php echo cp_svg('grid'); ?> All Courses</a>
+        <div class="cp-mega-wrap">
+          <a class="cp-nav-link is-primary" href="<?php echo esc_url($home . 'courses/'); ?>"><?php echo cp_svg('grid'); ?> All Courses</a>
+          <div class="cp-mega" role="menu" aria-label="Course Categories Mega Menu">
+            <div class="cp-mega-left">
+              <div class="cp-mega-lbl">Explore Categories</div>
+              <div class="cp-mega-sub">Professional Certification</div>
+              <?php
+              $mega_cats = [
+                  'agile'   => ['zap',      'Agile', 'Agile', [
+                      ['PMI-ACP® (Agile Certified Practitioner)', '3 Days | Live Classes', 'POPULAR', $home . 'agile-certified-practitioner-certification-training/'],
+                      ['Certified ScrumMaster® (CSM®)', '2 Days | Live Classes', 'POPULAR', $home . 'courses/?q=scrum'],
+                      ['Certified Scrum Product Owner (CSPO®)', '2 Days | Live Classes', 'POPULAR', $home . 'courses/?q=cspo'],
+                      ['Professional Scrum Master™ (PSM I)', '2 Days | Live Classes', 'POPULAR', $home . 'courses/?q=psm'],
+                  ], [
+                      ['Advanced Certified ScrumMaster (A-CSM®)', '2 Days | Live Classes', 'ADVANCED', $home . 'courses/?q=scrum'],
+                      ['Advanced Scrum Product Owner (A-CSPO®)', '2 Days | Live Classes', 'ADVANCED', $home . 'courses/?q=cspo'],
+                  ]],
+                  'project' => ['briefcase','Project', 'Project Management', [
+                      ['PMP® Certification Training', '35 Hrs | Live Classes', 'POPULAR', $home . 'pmp-certification-training/'],
+                      ['CAPM® Certification Training', '23 Hrs | Live Classes', 'POPULAR', $home . 'capm-certification-training/'],
+                      ['PRINCE2® Foundation', '16 Hrs | Live Classes', 'POPULAR', $home . 'prince2-foundation-certification-training/'],
+                      ['PRINCE2® Foundation & Practitioner', '35 Hrs | Live Classes', 'POPULAR', $home . 'prince2-foundation-and-practitioner-training/'],
+                  ], [
+                      ['PgMP® Program Management', '30 Hrs | Live Classes', 'ADVANCED', $home . 'program-management-professional-certification-training/'],
+                      ['PMI-RMP® Risk Management', '30 Hrs | Live Classes', 'ADVANCED', $home . 'risk-management-professional-certification-training/'],
+                  ]],
+                  'quality' => ['check-sq', 'Quality', 'Quality Management', [
+                      ['Lean Six Sigma Yellow Belt', '16 Hrs | Live Classes', 'POPULAR', $home . 'lean-six-sigma-yellow-belt-certification-training/'],
+                      ['Lean Six Sigma Green Belt', '35 Hrs | Live Classes', 'POPULAR', $home . 'lean-six-sigma-green-belt-certification-training/'],
+                  ], [
+                      ['Lean Six Sigma Black Belt', '40 Hrs | Live Classes', 'ADVANCED', $home . 'lean-six-sigma-black-belt-certification-training/'],
+                      ['Green & Black Belt Combo', '60 Hrs | Live Classes', 'ADVANCED', $home . 'lssgb-lssbb-combo-certification-training/'],
+                  ]],
+                  'business'=> ['layers',   'Business', 'Business Analysis', [
+                      ['ECBA® Entry Certificate', '21 Hrs | Live Classes', 'POPULAR', $home . 'ecba-certification-training/'],
+                      ['CCBA® Capability in BA', '21 Hrs | Live Classes', 'POPULAR', $home . 'ccba-certification-training/'],
+                  ], [
+                      ['CBAP® Business Analysis Pro', '35 Hrs | Live Classes', 'ADVANCED', $home . 'cbap-training/'],
+                      ['Digital Marketing Certification', '35 Hrs | Live Classes', 'POPULAR', $home . 'digital-marketing-training/'],
+                  ]],
+                  'safe'    => ['shield',   'SAFe', 'SAFe Agile', [
+                      ['Leading SAFe® 6.0 Agilist', '2 Days | Live Classes', 'POPULAR', $home . 'courses/?q=safe'],
+                      ['SAFe® Scrum Master', '2 Days | Live Classes', 'POPULAR', $home . 'courses/?q=safe'],
+                  ], [
+                      ['SAFe® Product Owner / Manager', '2 Days | Live Classes', 'ADVANCED', $home . 'courses/?q=safe'],
+                  ]],
+                  'genai'   => ['sparkle',  'Generative AI', 'Generative AI', [
+                      ['PMI-CPMAI™ Certification Training', '21 Hrs | Live Classes', 'POPULAR', $home . 'courses/?q=cpmai'],
+                      ['AI for Project Managers', '16 Hrs | Live Classes', 'POPULAR', $home . 'courses/?q=ai'],
+                  ], [
+                      ['AI Automation & Delivery Lead', '24 Hrs | Live Classes', 'ADVANCED', $home . 'courses/?q=ai'],
+                  ]],
+              ];
+              $mi = 0;
+              foreach ($mega_cats as $key => $mc): ?>
+                <button type="button" class="cp-mega-cat <?php echo $mi === 0 ? 'active' : ''; ?>" data-mega-cat="<?php echo esc_attr($key); ?>">
+                  <span class="cp-mega-cat-ico"><?php echo cp_svg($mc[0]); ?></span>
+                  <span><?php echo esc_html($mc[1]); ?></span>
+                  <?php echo cp_svg('chev-r'); ?>
+                </button>
+              <?php $mi++; endforeach; ?>
+              <a class="cp-mega-all" href="<?php echo esc_url($home . 'courses/'); ?>">View All Courses &rarr;</a>
+            </div>
+            <div class="cp-mega-mid">
+              <?php $mi = 0; foreach ($mega_cats as $key => $mc): ?>
+                <div class="cp-mega-panel <?php echo $mi === 0 ? 'active' : ''; ?>" data-mega-panel="<?php echo esc_attr($key); ?>">
+                  <div class="cp-mega-head">
+                    <div><strong><?php echo esc_html(strtoupper($mc[2])); ?></strong><span>Instructor-Led Live Interactive Online Batches</span></div>
+                    <a href="<?php echo esc_url($home . 'courses/'); ?>">View all Courses &rarr;</a>
+                  </div>
+                  <div class="cp-mega-cols">
+                    <div>
+                      <div class="cp-mega-col-lbl">Certifications</div>
+                      <?php foreach ($mc[3] as $item): ?>
+                        <a class="cp-mega-item" href="<?php echo esc_url($item[3]); ?>">
+                          <div class="cp-mega-item-meta"><span><?php echo esc_html($item[1]); ?></span><em class="cp-mega-pill"><?php echo esc_html($item[2]); ?></em></div>
+                          <strong><?php echo esc_html($item[0]); ?></strong>
+                        </a>
+                      <?php endforeach; ?>
+                    </div>
+                    <div>
+                      <div class="cp-mega-col-lbl">Advanced Certifications</div>
+                      <?php foreach ($mc[4] as $item): ?>
+                        <a class="cp-mega-item" href="<?php echo esc_url($item[3]); ?>">
+                          <div class="cp-mega-item-meta"><span><?php echo esc_html($item[1]); ?></span><em class="cp-mega-pill is-adv"><?php echo esc_html($item[2]); ?></em></div>
+                          <strong><?php echo esc_html($item[0]); ?></strong>
+                        </a>
+                      <?php endforeach; ?>
+                    </div>
+                  </div>
+                </div>
+              <?php $mi++; endforeach; ?>
+              <div class="cp-mega-foot">
+                <span><?php echo cp_svg('target'); ?> Real-Time Exam Simulator Included</span>
+                <span><?php echo cp_svg('award'); ?> Official Certificate on Completion</span>
+              </div>
+            </div>
+            <div class="cp-mega-right">
+              <div class="cp-mega-lbl">Accreditation Partners</div>
+              <div class="cp-mega-partners">
+                <span>PMI&reg;</span><span>Scrum Alliance&reg;</span><span>PeopleCert&reg;</span><span>ICAgile</span>
+              </div>
+              <div class="cp-mega-lbl" style="margin-top:16px;">Learning Advantages</div>
+              <ul class="cp-mega-adv">
+                <li><?php echo cp_svg('check'); ?> 100% Exam Pass Support</li>
+                <li><?php echo cp_svg('check'); ?> Live Interactive Online Batches</li>
+                <li><?php echo cp_svg('check'); ?> Official Courseware &amp; Mock Tests</li>
+                <li><?php echo cp_svg('check'); ?> 35 Contact Hours / PDUs Provided</li>
+              </ul>
+              <div class="cp-mega-trust">Trusted by 18,000+ alumni &bull; <strong>4.9/5 &#9733;</strong></div>
+            </div>
+          </div>
+        </div>
         <a class="cp-nav-link <?php echo $active === 'home' ? 'is-active' : ''; ?>" href="<?php echo esc_url($home); ?>">Home</a>
         <a class="cp-nav-link <?php echo $active === 'about' ? 'is-active' : ''; ?>" href="<?php echo esc_url($home . 'about-us/'); ?>">About Us</a>
         <a class="cp-nav-link <?php echo $active === 'resources' ? 'is-active' : ''; ?>" href="<?php echo esc_url($home . 'free-resources/'); ?>">Free Resources</a>
         <div class="cp-dropdown">
           <button type="button" class="cp-nav-link <?php echo $active === 'discounts' ? 'is-active' : ''; ?>">Special Discounts <?php echo cp_svg('chev-d'); ?></button>
           <div class="cp-dropdown-menu">
-            <a href="<?php echo esc_url($home . 'alumni-offers/'); ?>">Alumni Offers</a>
-            <a href="<?php echo esc_url($home . 'students-discount/'); ?>">Students Discount</a>
-            <a href="<?php echo esc_url($home . 'unemployed-discount/'); ?>">Unemployed Discount</a>
-            <a href="<?php echo esc_url($home . 'veterans-military-discount/'); ?>">Veterans &amp; Military Discount</a>
+            <a href="<?php echo esc_url($home . 'discounts/alumni/'); ?>">Alumni Offers (15% OFF)</a>
+            <a href="<?php echo esc_url($home . 'discounts/students/'); ?>">Students Discount (20% OFF)</a>
+            <a href="<?php echo esc_url($home . 'discounts/unemployed/'); ?>">Unemployed Discount (25% OFF)</a>
+            <a href="<?php echo esc_url($home . 'discounts/veterans/'); ?>">Veterans &amp; Military (30% OFF)</a>
           </div>
         </div>
         <a class="cp-nav-link <?php echo $active === 'blog' ? 'is-active' : ''; ?>" href="<?php echo esc_url($home . 'blog/'); ?>">Blogs</a>
@@ -1185,17 +1301,59 @@ add_action('template_redirect', function() {
         status_header(200); cp_page_faqs(); exit;
     }
 
+    // Full Free PMP® Resources Suite
+    if (function_exists('cp_page_res_eligibility')) {
+        if ($path === 'free-resources') { status_header(200); cp_page_res_eligibility(); exit; }
+        if ($path === 'free-resources/application') { status_header(200); cp_page_res_application(); exit; }
+        if ($path === 'free-resources/renewal') { status_header(200); cp_page_res_renewal(); exit; }
+        if ($path === 'free-resources/success-guide') { status_header(200); cp_page_res_guide(); exit; }
+        if ($path === 'free-resources/resume-job') { status_header(200); cp_page_res_resume(); exit; }
+        if ($path === 'free-resources/mock-test') { status_header(200); cp_page_res_test('mock'); exit; }
+        if ($path === 'free-resources/practice-test') { status_header(200); cp_page_res_test('practice'); exit; }
+    }
+
+    // Full PM Career Hub
+    if ($path === 'careers' && function_exists('cp_page_careers')) {
+        status_header(200); cp_page_careers(); exit;
+    }
+
+    // Full Scholarship / Special Discount Pages (exact % tiers & proof upload forms)
+    if (function_exists('cp_page_discount')) {
+        if ($path === 'alumni-offers' || $path === 'discounts/alumni') {
+            status_header(200);
+            cp_page_discount('15%', 'Alumni Loyalty Discount', 'Empowering returning Certification Pilot learners with exclusive loyalty savings across all major certification tracks.',
+                ['Completed at least 1 training track with Certification Pilot', 'Provide Certificate ID or invoice receipt of previous enrollment', 'Non-transferable — applicable to alumni member only'],
+                [['Complete the online form', 'Select your next certification track and share your enrollment details.'], ['Upload previous proof', 'Attach your previous Certification Pilot certificate or invoice (PDF/JPG/PNG).'], ['Receive your 15% code', 'Verification completes within 12 hours and your unique coupon arrives by email.']],
+                'Previous Certificate / Invoice (PDF, JPEG, PNG — Max 5MB)');
+            exit;
+        }
+        if ($path === 'students-discount' || $path === 'discounts/students') {
+            status_header(200);
+            cp_page_discount('20%', 'Academic Student Discount', 'Empowering students at accredited institutions to build globally recognized credentials before graduation.',
+                ['Currently enrolled in an accredited university, college, or high school', 'Valid student photo ID showing active semester / academic dates', 'Applicable to standard live certification & e-learning tracks'],
+                [['Fill out the student form', 'Choose your target certification program.'], ['Upload valid Student ID', 'Attach a clear photo/PDF of your active student ID card or enrollment letter.'], ['Receive your 20% code', 'Academic verification completes within 12 hours via email.']],
+                'Valid Student ID Card / Enrollment Letter (PDF or Image — Max 5MB)');
+            exit;
+        }
+        if ($path === 'unemployed-discount' || $path === 'discounts/unemployed') {
+            status_header(200);
+            cp_page_discount('25%', 'Career Re-Entry Scholarship', 'Supporting professionals between roles to upskill affordably and return to leadership stronger.',
+                ['Currently unemployed, seeking employment, or transitioning careers', 'Provide termination letter, unemployment slip, or brief self-declaration note', 'Dedicated to earning PM, Quality, Agile, or Business Analysis credentials'],
+                [['Complete the re-entry form', 'Share your background and preferred certification track.'], ['Upload supporting proof', 'Attach your resume + self-declaration letter or layoff notice.'], ['Receive your 25% voucher', 'Confidential advisor review completes within 12 hours.']],
+                'Layoff Notice / Unemployment Slip / Self-Declaration (PDF — Max 5MB)');
+            exit;
+        }
+        if ($path === 'veterans-military-discount' || $path === 'discounts/veterans') {
+            status_header(200);
+            cp_page_discount('30%', 'Military & Veterans Discount', 'Honoring active-duty personnel, veterans, and immediate families transitioning into global leadership roles.',
+                ['Active-duty military, veterans, national guard, reserves, or direct dependents', 'Provide military ID card, discharge certificate (DD-214), or veteran service card', 'Applicable globally across all live online & classroom training formats'],
+                [['Fill out the military form', 'Select your preferred certification program and format.'], ['Upload service verification', 'Attach your military ID, veteran card, or DD-214 proof.'], ['Receive your 30% voucher', 'Coordinator verification completes within 12 hours via email.']],
+                'Military ID / Veteran Card / DD-214 (PDF or Image — Max 5MB)');
+            exit;
+        }
+    }
+
     $info_pages = [
-        'free-resources'             => ['Free Resources', 'Free Learning Hub', 'Access curated study guides, exam readiness checklists, and project management templates from Certification Pilot.', [['Starter Study Guides', 'Download structured summaries covering PMBOK® domains, Agile principles, DMAIC tools, and Business Analysis frameworks.'], ['Mock Quiz Prep', 'Test your baseline knowledge before enrolling in a full live instructor-led cohort.']], 'resources'],
-        'careers'                    => ['PM Career Hub', 'Careers & Community', 'Join Certification Pilot — explore remote and hybrid roles across instruction, engineering, sales, and project leadership.', [['Open Roles', 'We actively welcome certified PMP®, PRINCE2®, Six Sigma, and Agile trainers, full-stack engineers, digital marketers, and learning advisors.'], ['How to Apply', 'Send your resume and area of expertise to info@certificationpilot.com or reach out via our Contact page.']], 'careers'],
-        'alumni-offers'              => ['Alumni Offers', 'Special Discounts', 'Exclusive loyalty savings for returning Certification Pilot learners continuing their certification journey.', [['Save on Your Next Credential', 'Returning learners qualify for special alumni pricing on combo tracks, advanced credentials, and renewal bundles.'], ['How to Claim', 'Reach out to info@certificationpilot.com with your previous enrollment email to unlock your unique coupon.']], 'discounts'],
-        'discounts/alumni'           => ['Alumni Offers', 'Special Discounts', 'Exclusive loyalty savings for returning Certification Pilot learners continuing their certification journey.', [['Save on Your Next Credential', 'Returning learners qualify for special alumni pricing on combo tracks and advanced credentials.']], 'discounts'],
-        'students-discount'          => ['Students Discount', 'Special Discounts', 'Supporting university and graduate students building career-ready credentials before graduation.', [['Student Pricing', 'Active full-time students receive preferred pricing across entry-level programs including CAPM®, ECBA®, and Yellow Belt.'], ['Verification', 'Share a valid student ID via our Contact form or email info@certificationpilot.com to claim your code.']], 'discounts'],
-        'discounts/students'         => ['Students Discount', 'Special Discounts', 'Supporting university and graduate students building career-ready credentials before graduation.', [['Student Pricing', 'Share a valid student ID with info@certificationpilot.com to receive your discount code.']], 'discounts'],
-        'unemployed-discount'        => ['Unemployed Discount', 'Special Discounts', 'Committed to helping professionals between roles upskill affordably and return to work stronger.', [['Transition Assistance', 'Qualified job seekers receive discounted access to live and self-paced certification tracks.'], ['How to Apply', 'Contact our advisor team confidentially for rapid approval.']], 'discounts'],
-        'discounts/unemployed'       => ['Unemployed Discount', 'Special Discounts', 'Committed to helping professionals between roles upskill affordably.', [['Transition Assistance', 'Contact info@certificationpilot.com confidentially for discount approval.']], 'discounts'],
-        'veterans-military-discount' => ['Veterans & Military Discount', 'Special Discounts', 'Honoring active-duty personnel and veterans with dedicated savings on leadership and PM certifications.', [['Service Appreciation', 'We offer preferential tuition for military personnel, veterans, and their immediate families transitioning into corporate leadership.'], ['Eligibility', 'Contact our advisors with proof of service to activate your discount immediately.']], 'discounts'],
-        'discounts/veterans'         => ['Veterans & Military Discount', 'Special Discounts', 'Honoring active-duty personnel and veterans with dedicated certification savings.', [['Service Appreciation', 'Contact info@certificationpilot.com with proof of service to unlock your discount.']], 'discounts'],
         'corporate-training'         => ['Corporate & Team Training', 'Enterprise Solutions', 'Tailored onsite and virtual certification cohorts designed to strengthen delivery across your entire organization.', [['Customized Curricula', 'Align training directly to your PMO, Agile, Quality, or Business Analysis maturity goals with measurable ROI reporting.'], ['Volume Pricing', 'Teams of 3 or more qualify for dedicated cohorts and preferred enterprise rates.']], 'discounts'],
         'group-discount'             => ['Group Discount', 'Special Discounts', 'Learn together and save more with flexible group rates for peers, departments, and study cohorts.', [['Cohort Savings', 'Enroll 3+ colleagues together to unlock tiered discounts and dedicated advisor support.']], 'discounts'],
         'become-instructor'          => ['Become an Instructor', 'Join Our Network', 'Share your real-world expertise with thousands of aspiring professionals worldwide.', [['Partner With Us', 'Certified practitioners in PMP®, PRINCE2®, Six Sigma, Agile, Cloud, or Digital Marketing can teach flexible live cohorts remotely.']], 'home'],

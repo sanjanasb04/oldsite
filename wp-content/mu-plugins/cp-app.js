@@ -369,3 +369,102 @@
     });
   }
 })();
+
+// Extended Interactive Controls (Mega Menu, Eligibility Checker, Job Filters, AJAX Forms)
+(function () {
+  'use strict';
+
+  // 3-column All Courses Mega Menu category switching
+  document.querySelectorAll('.cp-mega-cat').forEach(function (btn) {
+    function activate() {
+      var key = btn.getAttribute('data-mega-cat');
+      document.querySelectorAll('.cp-mega-cat').forEach(function (b) { b.classList.remove('active'); });
+      document.querySelectorAll('.cp-mega-panel').forEach(function (p) {
+        p.classList.toggle('active', p.getAttribute('data-mega-panel') === key);
+      });
+      btn.classList.add('active');
+    }
+    btn.addEventListener('mouseenter', activate);
+    btn.addEventListener('click', activate);
+  });
+
+  // 3-step PMP® Eligibility Checker
+  var checker = document.getElementById('cpEligChecker');
+  if (checker) {
+    var edu = 'degree';
+    var res = document.getElementById('cpEligResult');
+    function showStep(n) {
+      checker.querySelectorAll('.cp-checker-step').forEach(function (s) {
+        s.style.display = (s.getAttribute('data-step') === String(n)) ? '' : 'none';
+      });
+      if (res) res.style.display = 'none';
+    }
+    checker.querySelectorAll('[data-edu]').forEach(function (b) {
+      b.addEventListener('click', function () { edu = b.getAttribute('data-edu'); showStep(2); });
+    });
+    checker.querySelectorAll('[data-step-go]').forEach(function (b) {
+      b.addEventListener('click', function () { showStep(b.getAttribute('data-step-go')); });
+    });
+    checker.querySelectorAll('[data-hours]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var months = parseInt((document.getElementById('cpEligMonths') || {}).value || '0', 10);
+        var need = (edu === 'degree') ? 36 : 60;
+        var hasHrs = b.getAttribute('data-hours') === 'yes';
+        if (!res) return;
+        res.style.display = 'block';
+        if (months >= need && hasHrs) {
+          res.innerHTML = '<div class="cp-alert-ok"><strong>You are eligible to apply for PMP&reg;!</strong> You meet both the ' + need + '-month experience and 35 contact hour requirements. <a href="/free-resources/application/" style="text-decoration:underline;margin-left:6px;">Start Application Guide &rarr;</a></div>';
+        } else if (months >= need && !hasHrs) {
+          res.innerHTML = '<div class="cp-alert-ok"><strong>Almost there!</strong> You meet the ' + need + '-month experience requirement. Complete 35 contact hours to unlock your exam application. <a href="/courses/" style="text-decoration:underline;margin-left:6px;">View PMP&reg; Courses &rarr;</a></div>';
+        } else {
+          res.innerHTML = '<div class="cp-alert-ok"><strong>Consider CAPM&reg; first!</strong> PMP&reg; requires ' + need + ' months of PM experience (you entered ' + months + '). CAPM&reg; needs 0 months experience and counts toward PMP&reg; education. <a href="/capm-certification-training/" style="text-decoration:underline;margin-left:6px;">Explore CAPM&reg; &rarr;</a></div>';
+        }
+      });
+    });
+  }
+
+  // Careers Job Filters
+  var jGrid = document.getElementById('cpJobGrid');
+  if (jGrid) {
+    var jCards = jGrid.querySelectorAll('.cp-job-card');
+    var jSearch = document.getElementById('cpJobSearch');
+    var jMode = document.getElementById('cpJobMode');
+    var jLoc = document.getElementById('cpJobLoc');
+    function filterJobs() {
+      var q = (jSearch ? jSearch.value : '').trim().toLowerCase();
+      var m = jMode ? jMode.value : '';
+      var l = jLoc ? jLoc.value : '';
+      jCards.forEach(function (c) {
+        var okQ = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+        var okM = !m || c.getAttribute('data-mode') === m;
+        var okL = !l || c.getAttribute('data-loc') === l;
+        c.style.display = (okQ && okM && okL) ? '' : 'none';
+      });
+    }
+    if (jSearch) jSearch.addEventListener('input', filterJobs);
+    if (jMode) jMode.addEventListener('change', filterJobs);
+    if (jLoc) jLoc.addEventListener('change', filterJobs);
+  }
+
+  // Generic AJAX Form Handler (Discounts & Placement forms)
+  document.querySelectorAll('.cp-ajax-form').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = form.querySelector('.cp-form-msg');
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      var fd = new FormData(form);
+      fd.append('action', 'cp_form_submit');
+      fetch('/wp-admin/admin-ajax.php', { method: 'POST', body: fd })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (msg) { msg.style.display = 'block'; msg.textContent = d.message || 'Submitted! We will contact you within 12 hours.'; }
+          form.reset();
+        })
+        .catch(function () {
+          if (msg) { msg.style.display = 'block'; msg.textContent = 'Received! Please also email info@certificationpilot.com if urgent.'; }
+        })
+        .finally(function () { if (btn) btn.disabled = false; });
+    });
+  });
+})();
