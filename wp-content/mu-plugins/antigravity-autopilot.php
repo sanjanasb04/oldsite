@@ -307,7 +307,8 @@ add_action('template_redirect', function() {
         );
         $html = str_replace(
             '<h1 class="title">"Certification is a key to learners\' success" </h1>',
-            '<h1 class="title">&ldquo;Certification is a key to <span class="cp-hero-highlight">learners\' success</span>&rdquo;</h1>',
+            '<h1 class="title" style="position:relative;padding-left:20px;font-style:italic;border-left:5px solid #1d4ed8;">"Certification is a key to learners\' success"</h1>'
+            . '<p style="font-size:17px;color:#475569;line-height:1.65;max-width:540px;margin:14px 0 24px;">Empower yourself with globally recognized professional certifications. Join over 18,000+ successful professionals who transformed their careers with Certification Pilot.</p>',
             $html
         );
         $html = preg_replace(
