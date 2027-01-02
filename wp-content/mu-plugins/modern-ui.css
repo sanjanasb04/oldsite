@@ -6,17 +6,17 @@
 
 :root {
   /* Strict Two-Color Brand System */
-  --cp-c1: #2563eb;
-  --cp-c2: #7c3aed;
-  --cp-c1-dark: #1d4ed8;
-  --cp-c2-dark: #6d28d9;
-  --cp-grad: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
-  --cp-grad-h: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%);
-  --cp-grad-hover: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 100%);
-  --cp-grad-soft: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
-  --cp-grad-glow: 0 8px 22px -4px rgba(79, 70, 229, 0.36);
-  --cp-grad-glow-lg: 0 14px 30px -6px rgba(79, 70, 229, 0.44);
-  --cp-ring: 0 0 0 3px rgba(37, 99, 235, 0.22);
+  --cp-c1: #1d4ed8;
+  --cp-c2: #22d3ee;
+  --cp-c1-dark: #020617;
+  --cp-c2-dark: #0891b2;
+  --cp-grad: linear-gradient(135deg, #020617 8%, #1d4ed8 50%, #22d3ee 92%);
+  --cp-grad-h: linear-gradient(135deg, #020617 8%, #1d4ed8 50%, #22d3ee 92%);
+  --cp-grad-hover: linear-gradient(135deg, #020617 4%, #1e40af 48%, #06b6d4 96%);
+  --cp-grad-soft: linear-gradient(135deg, rgba(2, 6, 23, 0.06) 8%, rgba(29, 78, 216, 0.1) 50%, rgba(34, 211, 238, 0.14) 92%);
+  --cp-grad-glow: 0 8px 22px -4px rgba(29, 78, 216, 0.36);
+  --cp-grad-glow-lg: 0 14px 30px -6px rgba(29, 78, 216, 0.44);
+  --cp-ring: 0 0 0 3px rgba(29, 78, 216, 0.22);
 
   /* Clean Neutrals */
   --cp-ink: #0f172a;
@@ -299,7 +299,7 @@ div[class*="yellowTopHeader"] {
 .thim-ekits-menu__nav > li.menu-item-29228 > a.thim-ekits-menu__nav-link {
   background: var(--cp-grad-soft) !important;
   color: var(--cp-c1) !important;
-  border: 1px solid rgba(37, 99, 235, 0.22) !important;
+  border: 1px solid rgba(29, 78, 216, 0.22) !important;
   padding: 8px 15px !important;
 }
 
@@ -427,7 +427,7 @@ a.button-login {
   font-size: 13px !important;
   font-weight: 700 !important;
   border-radius: var(--cp-radius-full) !important;
-  border: 1.5px solid rgba(37, 99, 235, 0.35) !important;
+  border: 1.5px solid rgba(29, 78, 216, 0.35) !important;
   box-shadow: var(--cp-shadow-sm) !important;
   text-decoration: none !important;
   line-height: 1 !important;
@@ -440,7 +440,7 @@ a.button-login {
   content: "" !important;
   width: 14px !important;
   height: 14px !important;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E") no-repeat center / contain !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d4ed8' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E") no-repeat center / contain !important;
   flex-shrink: 0 !important;
 }
 
@@ -506,8 +506,8 @@ a.button-login {
    Hero Section - Clean Two-Color Gradient SaaS Layout
    ========================================================================== */
 .elementor-element-9757aa5 {
-  background: radial-gradient(circle at 86% 18%, rgba(124, 58, 237, 0.1) 0%, rgba(255, 255, 255, 0) 42%),
-              radial-gradient(circle at 12% 85%, rgba(37, 99, 235, 0.08) 0%, rgba(255, 255, 255, 0) 40%),
+  background: radial-gradient(circle at 86% 18%, rgba(34, 211, 238, 0.1) 0%, rgba(255, 255, 255, 0) 42%),
+              radial-gradient(circle at 12% 85%, rgba(29, 78, 216, 0.08) 0%, rgba(255, 255, 255, 0) 40%),
               linear-gradient(180deg, #f8faff 0%, #ffffff 100%) !important;
   padding-top: 46px !important;
   padding-bottom: 54px !important;
@@ -518,8 +518,8 @@ a.button-login {
   align-items: center;
   gap: 8px;
   background: var(--cp-grad-soft);
-  color: var(--cp-c2);
-  border: 1px solid rgba(79, 70, 229, 0.22);
+  color: var(--cp-c1);
+  border: 1px solid rgba(29, 78, 216, 0.22);
   border-radius: var(--cp-radius-full);
   padding: 6px 15px;
   font-size: 11.5px;
@@ -632,7 +632,7 @@ a.elementor-button:hover i {
 /* Hero Image & Floating Rating Card (Gradient Score Pill!) */
 .elementor-element-099305c img {
   border-radius: var(--cp-radius-lg) !important;
-  box-shadow: 0 22px 48px -12px rgba(37, 99, 235, 0.2) !important;
+  box-shadow: 0 22px 48px -12px rgba(29, 78, 216, 0.2) !important;
   border: 1px solid rgba(255, 255, 255, 0.9) !important;
   max-width: 100% !important;
   height: auto !important;
@@ -664,7 +664,7 @@ a.elementor-button:hover i {
   border-radius: 9px !important;
   line-height: 1.2 !important;
   margin: 0 !important;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3) !important;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3) !important;
 }
 
 .elementor-element-92da071 .title {
@@ -709,7 +709,7 @@ a.elementor-button:hover i {
 .elementor-element-c288547 .e-con:hover {
   transform: translateY(-4px) !important;
   box-shadow: var(--cp-shadow-md) !important;
-  border-color: rgba(79, 70, 229, 0.35) !important;
+  border-color: rgba(29, 78, 216, 0.35) !important;
 }
 
 .elementor-widget-icon-box .boxes-icon,
@@ -723,7 +723,7 @@ a.elementor-button:hover i {
   min-width: 48px !important;
   border-radius: 14px !important;
   background: var(--cp-grad-soft) !important;
-  border: 1px solid rgba(37, 99, 235, 0.14) !important;
+  border: 1px solid rgba(29, 78, 216, 0.14) !important;
   color: var(--cp-c1) !important;
   fill: var(--cp-c1) !important;
   padding: 0 !important;
@@ -769,7 +769,7 @@ a.elementor-button:hover i {
 .lp-archive-courses .course-item:hover {
   transform: translateY(-5px) !important;
   box-shadow: var(--cp-shadow-lg) !important;
-  border-color: rgba(79, 70, 229, 0.35) !important;
+  border-color: rgba(29, 78, 216, 0.35) !important;
 }
 
 .course-item .badge,
@@ -797,7 +797,7 @@ a.elementor-button:hover i {
   border: 1px solid var(--cp-border) !important;
   border-radius: 10px !important;
   background: #ffffff
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231d4ed8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
     no-repeat right 12px center !important;
   padding: 8px 34px 8px 14px !important;
   font-family: var(--cp-font) !important;
@@ -983,7 +983,7 @@ footer#colophon,
 
 .elementor-25589 a:hover,
 .thim-ekit__footer a:hover {
-  color: #93c5fd !important;
+  color: #22d3ee !important;
   text-decoration: underline !important;
 }
 
@@ -1035,8 +1035,8 @@ footer#colophon,
   height: 38px !important;
   min-width: 38px !important;
   border-radius: 50% !important;
-  background: rgba(37, 99, 235, 0.16) !important;
-  border: 1px solid rgba(124, 58, 237, 0.32) !important;
+  background: rgba(29, 78, 216, 0.16) !important;
+  border: 1px solid rgba(34, 211, 238, 0.32) !important;
   padding: 0 !important;
   margin: 0 !important;
   flex-shrink: 0 !important;
@@ -1058,8 +1058,8 @@ footer#colophon,
 
 .elementor-25589 .boxes-icon i,
 .elementor-25589 .boxes-icon svg {
-  color: #93c5fd !important;
-  fill: #93c5fd !important;
+  color: #22d3ee !important;
+  fill: #22d3ee !important;
   font-size: 15px !important;
   margin: 0 !important;
 }

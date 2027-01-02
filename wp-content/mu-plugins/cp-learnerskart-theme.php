@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Certification Pilot — LearnersKart-Structured Fast Frontend
- * Description: Clean, blazing-fast, two-color gradient (#2563EB -> #7C3AED) templates matching LearnersKart's structure and content across Home, About, Courses, Blogs, Contact, FAQs, Discounts & Policies — branded 100% as Certification Pilot.
+ * Description: Clean, blazing-fast, two-color gradient (#020617 8% -> #1D4ED8 50% -> #22D3EE 92%) templates matching LearnersKart's structure and content across Home, About, Courses, Blogs, Contact, FAQs, Discounts & Policies — branded 100% as Certification Pilot.
  * Version: 1.0.0
  * Author: Antigravity
  */
@@ -116,60 +116,6 @@ function cp_courses_data() {
     ];
 }
 
-function cp_resolve_blog_image($url) {
-    if (!$url) {
-        return '';
-    }
-    $uploads = wp_get_upload_dir();
-    $base_url = trailingslashit($uploads['baseurl']);
-    $base_dir = trailingslashit($uploads['basedir']);
-
-    // Check if the URL has legacy "Certification Pilot" space-corrupted filename
-    $candidates = [$url];
-    if (strpos($url, 'Certification Pilot') !== false || strpos($url, 'Certification%20Pilot') !== false) {
-        foreach (['Learnerskart', 'LearnersKart', 'learnerskart'] as $variant) {
-            $candidates[] = str_replace(['Certification Pilot', 'Certification%20Pilot'], $variant, $url);
-        }
-    }
-
-    foreach ($candidates as $cand) {
-        if (strpos($cand, $base_url) === 0) {
-            $rel = ltrim(rawurldecode(substr($cand, strlen($base_url))), '/');
-            if (file_exists($base_dir . $rel)) {
-                return $cand;
-            }
-        }
-    }
-
-    // Fallback: strip size suffix (-768x432) and retry full original image
-    $no_size = preg_replace('/-\d+x\d+(?=\.(?:jpe?g|png|webp)$)/i', '', $url);
-    if ($no_size !== $url) {
-        foreach (['Learnerskart', 'LearnersKart', 'learnerskart'] as $variant) {
-            $cand = str_replace(['Certification Pilot', 'Certification%20Pilot'], $variant, $no_size);
-            if (strpos($cand, $base_url) === 0) {
-                $rel = ltrim(rawurldecode(substr($cand, strlen($base_url))), '/');
-                if (file_exists($base_dir . $rel)) {
-                    return $cand;
-                }
-            }
-        }
-    }
-
-    // Never return broken or course-cover images for blog articles
-    return '';
-}
-
-function cp_render_blog_thumb($bl) {
-    if (!empty($bl['img'])) {
-        return '<img src="' . esc_url($bl['img']) . '" alt="' . esc_attr($bl['title']) . '" loading="lazy" decoding="async" />';
-    }
-    // Clean editorial gradient graphic (zero course covers on blogs!)
-    return '<div style="width:100%;height:100%;background:linear-gradient(135deg,#2563eb 0%,#7c3aed 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#ffffff;">'
-         . '<span style="width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;">' . cp_svg('book') . '</span>'
-         . '<span style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;opacity:0.9;">' . esc_html($bl['cat']) . '</span>'
-         . '</div>';
-}
-
 function cp_blogs_fallback() {
     $base = home_url('/');
     return [
@@ -188,30 +134,42 @@ function cp_blogs_fallback() {
 }
 
 function cp_get_blogs() {
-    $posts = get_posts(['numberposts' => 15, 'post_status' => 'publish', 'post_type' => 'post']);
+    $posts = get_posts(['numberposts' => 12, 'post_status' => 'publish', 'post_type' => 'post']);
     if (!$posts) {
         return cp_blogs_fallback();
     }
     $out = [];
     foreach ($posts as $p) {
-        $raw_thumb = get_the_post_thumbnail_url($p->ID, 'medium_large') ?: get_the_post_thumbnail_url($p->ID, 'full');
-        $thumb = cp_resolve_blog_image($raw_thumb);
+        $thumb = get_the_post_thumbnail_url($p->ID, 'medium_large');
+        // Repair actual blog filenames corrupted with space during legacy brand replace (never show course covers in blogs!)
+        if ($thumb) {
+            $thumb = str_replace(['-Certification Pilot-', '-Certification Pilot.'], ['-Learnerskart-', '-Learnerskart.'], $thumb);
+        } else {
+            $thumb = '';
+        }
         $cats = get_the_category($p->ID);
-        $cat_name = (!empty($cats) && $cats[0]->name !== 'Uncategorized') ? $cats[0]->name : 'Project Management';
-        $words = str_word_count(wp_strip_all_tags($p->post_content));
-        $mins = max(3, min(15, (int) ceil($words / 220)));
-        $excerpt = wp_strip_all_tags($p->post_excerpt ?: wp_trim_words($p->post_content, 22));
+        $cat_name = (!empty($cats) && !is_wp_error($cats)) ? $cats[0]->name : 'Project Management';
+        $words = max(1, str_word_count(wp_strip_all_tags($p->post_content)));
+        $read_min = max(2, (int) ceil($words / 220));
+        $excerpt = wp_strip_all_tags($p->post_excerpt ?: wp_trim_words($p->post_content, 24));
         $out[] = [
             'title'   => html_entity_decode(get_the_title($p->ID), ENT_QUOTES, 'UTF-8'),
             'cat'     => $cat_name,
             'date'    => get_the_date('M j, Y', $p->ID),
-            'read'    => $mins . ' min read',
+            'read'    => $read_min . ' min read',
             'excerpt' => $excerpt,
             'url'     => get_permalink($p->ID),
             'img'     => $thumb,
         ];
     }
     return $out;
+}
+
+function cp_render_blog_thumb($bl) {
+    if (!empty($bl['img'])) {
+        return '<img src="' . esc_url($bl['img']) . '" alt="' . esc_attr($bl['title']) . '" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'is-editorial\');" />';
+    }
+    return '<div class="cp-editorial-cover">' . cp_svg('book') . '<span>' . esc_html($bl['cat']) . '</span></div>';
 }
 
 function cp_render_course_card($c, $idx = 0) {
@@ -427,7 +385,7 @@ function cp_render_layout_end() {
           <div class="cp-footer-contact-lbl">USA Office</div>
           <p>+1 (307)-998-3816</p>
           <p>Certification Pilot Americas LLC, 30 N Gould St Ste R, Sheridan, WY 82801</p>
-          <p style="margin-top:8px;"><a href="mailto:info@certificationpilot.com" style="color:#93c5fd;">info@certificationpilot.com</a></p>
+          <p style="margin-top:8px;"><a href="mailto:info@certificationpilot.com" style="color:#22d3ee;">info@certificationpilot.com</a></p>
         </div>
       </div>
 
@@ -447,7 +405,7 @@ function cp_render_layout_end() {
           </div>
           <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" />
           <button type="submit" class="cp-btn cp-btn-primary cp-btn-sm">Subscribe</button>
-          <span id="cpNewsMsg" style="font-size:12.5px;color:#93c5fd;width:100%;"></span>
+          <span id="cpNewsMsg" style="font-size:12.5px;color:#22d3ee;width:100%;"></span>
         </form>
       </div>
     </div>
@@ -744,7 +702,7 @@ function cp_page_home() {
           <a href="<?php echo esc_url($home . 'contact/'); ?>" class="cp-btn cp-btn-primary">Contact Course Advisor <?php echo cp_svg('arrow'); ?></a>
         </div>
         <div class="cp-benefit-card is-dark">
-          <span class="cp-eyebrow" style="background:rgba(124,58,237,0.22);color:#e2e8f0;border-color:rgba(148,163,184,0.3);">For Enterprise</span>
+          <span class="cp-eyebrow" style="background:rgba(34,211,238,0.22);color:#e2e8f0;border-color:rgba(148,163,184,0.3);">For Enterprise</span>
           <h3 class="cp-h2" style="font-size:26px;">Benefits for Corporate Clients</h3>
           <p class="cp-benefit-sub">Personalized corporate training solutions built for modern teams.</p>
           <ul class="cp-check-list">
@@ -1001,16 +959,16 @@ function cp_page_blog() {
     $home  = home_url('/');
     $blogs = cp_get_blogs();
     $cat_counts = ['All' => count($blogs)];
-    foreach ($blogs as $bl) {
-        $cat_counts[$bl['cat']] = ($cat_counts[$bl['cat']] ?? 0) + 1;
+    foreach ($blogs as $b) {
+        $cat_counts[$b['cat']] = ($cat_counts[$b['cat']] ?? 0) + 1;
     }
-    $recent = array_slice($blogs, 0, 5);
-    cp_render_layout_start('Blog & Knowledge Center — Certification Pilot', 'Expert articles, exam prep guides, and career insights on Project Management, Quality, Business Analysis, and Agile.', 'blog'); ?>
+    $popular = array_slice($blogs, 0, 5);
+    cp_render_layout_start('Blog & Knowledge Center — Certification Pilot', 'Expert articles, exam prep guides, and career insights on Project Management, Quality, and Agile.', 'blog'); ?>
     <section class="cp-page-hero">
       <div class="cp-container">
         <div class="cp-breadcrumb"><a href="<?php echo esc_url($home); ?>">Home</a> / <span>Blog</span></div>
         <h1 class="cp-h1" style="margin-bottom:6px;">Blog &amp; <span class="cp-grad-text">Knowledge Center</span></h1>
-        <p class="cp-lead">Actionable guides, certification comparisons, and leadership insights — focused purely on real-world learning.</p>
+        <p class="cp-lead">Actionable articles, exam prep guides, and leadership insights — strictly curated for professionals.</p>
       </div>
     </section>
     <section class="cp-section cp-section-soft" style="padding-top:38px;">
@@ -1031,14 +989,17 @@ function cp_page_blog() {
         <aside class="cp-sidebar">
           <div class="cp-field"><label for="cpBlogSearch">Search Articles</label><input id="cpBlogSearch" class="cp-input" type="search" placeholder="Search topic..." /></div>
           <strong style="font-size:13.5px;color:var(--ink);display:block;margin:16px 0 8px;">Categories</strong>
-          <?php $i = 0; foreach ($cat_counts as $cat => $cnt): ?>
-            <button type="button" class="cp-cat-btn <?php echo $i === 0 ? 'active' : ''; ?>" data-cat="<?php echo esc_attr($cat); ?>"><span><?php echo esc_html($cat); ?></span><span>(<?php echo (int) $cnt; ?>)</span></button>
-          <?php $i++; endforeach; ?>
+          <?php $ci = 0; foreach ($cat_counts as $cat => $cnt): ?>
+            <button type="button" class="cp-cat-btn <?php echo $ci === 0 ? 'active' : ''; ?>" data-cat="<?php echo esc_attr($cat); ?>"><span><?php echo esc_html($cat); ?></span><span>(<?php echo (int) $cnt; ?>)</span></button>
+          <?php $ci++; endforeach; ?>
           <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border);">
-            <strong style="font-size:13.5px;color:var(--ink);display:block;margin-bottom:10px;">Recent Articles</strong>
-            <div style="display:grid;gap:10px;">
-              <?php foreach ($recent as $r): ?>
-                <a href="<?php echo esc_url($r['url']); ?>" style="font-size:13px;font-weight:600;color:var(--text);line-height:1.4;display:block;"><?php echo esc_html($r['title']); ?><span style="display:block;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:2px;"><?php echo esc_html($r['date']); ?></span></a>
+            <strong style="font-size:13.5px;color:var(--ink);display:block;margin-bottom:12px;">Popular Articles</strong>
+            <div style="display:grid;gap:12px;">
+              <?php foreach ($popular as $pp): ?>
+                <a href="<?php echo esc_url($pp['url']); ?>" style="display:block;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-soft);transition:all 0.18s ease;">
+                  <strong style="display:block;font-size:13px;line-height:1.35;color:var(--ink);margin-bottom:3px;"><?php echo esc_html($pp['title']); ?></strong>
+                  <span style="font-size:11.5px;color:var(--muted);"><?php echo esc_html($pp['date']); ?> &bull; <?php echo esc_html($pp['read']); ?></span>
+                </a>
               <?php endforeach; ?>
             </div>
           </div>
