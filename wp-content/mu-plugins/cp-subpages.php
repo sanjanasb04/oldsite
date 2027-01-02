@@ -9,6 +9,12 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// Guard against duplicate load on symlinked cPanel paths
+if (defined('CP_SUBPAGES_LOADED') || function_exists('cp_render_mega_menu')) {
+    return;
+}
+define('CP_SUBPAGES_LOADED', true);
+
 // -----------------------------------------------------------------------------
 // 1. 3-Column "All Courses" Mega-Menu
 // -----------------------------------------------------------------------------

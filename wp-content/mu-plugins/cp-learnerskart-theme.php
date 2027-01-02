@@ -10,7 +10,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-require_once __DIR__ . '/cp-subpages.php';
+// Guard against duplicate load on symlinked cPanel paths (WordPress auto-loads cp-subpages.php from mu-plugins/)
+if (defined('CP_LK_THEME_LOADED')) {
+    return;
+}
+define('CP_LK_THEME_LOADED', true);
 
 // -----------------------------------------------------------------------------
 // 1. AJAX Handlers: Contact Form & Newsletter (real email delivery to info@certificationpilot.com)
@@ -284,7 +288,7 @@ function cp_render_layout_start($title, $desc, $active = 'home') {
       <nav class="cp-nav" aria-label="Primary Navigation">
         <div class="cp-mega-wrap">
           <a class="cp-nav-link is-primary" href="<?php echo esc_url($home . 'courses/'); ?>"><?php echo cp_svg('grid'); ?> All Courses</a>
-          <?php echo cp_render_mega_menu($home); ?>
+          <?php if (function_exists('cp_render_mega_menu')) echo cp_render_mega_menu($home); ?>
         </div>
         <a class="cp-nav-link <?php echo $active === 'home' ? 'is-active' : ''; ?>" href="<?php echo esc_url($home); ?>">Home</a>
         <a class="cp-nav-link <?php echo $active === 'about' ? 'is-active' : ''; ?>" href="<?php echo esc_url($home . 'about-us/'); ?>">About Us</a>
@@ -1199,6 +1203,7 @@ add_action('template_redirect', function() {
     if (is_admin() || wp_doing_ajax() || wp_doing_cron() || (defined('REST_REQUEST') && REST_REQUEST)) {
         return;
     }
+    try {
     $path = trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/');
 
     // Never intercept WooCommerce cart/checkout/account, auth, or WP core endpoints
@@ -1276,5 +1281,9 @@ add_action('template_redirect', function() {
         status_header(200);
         cp_page_info($p[0], $p[1], $p[2], $p[3], $p[4]);
         exit;
+    }
+    } catch (\Throwable $e) {
+        error_log('CP Theme fallback: ' . $e->getMessage());
+        return;
     }
 }, 1);

@@ -20,32 +20,33 @@ add_filter('woocommerce_get_geolocation_hash', '__return_empty_string', 999);
 
 // 3. One-time core settings initialization (avoids DB queries on every page load)
 add_action('init', function() {
-    if (get_option('cp_autopilot_v4_init') === 'done') {
-        return;
-    }
-    if (file_exists(ABSPATH . 'index.html')) {
-        @unlink(ABSPATH . 'index.html');
-    }
-    update_option('woocommerce_default_customer_address', 'base');
-    update_option('blogname', 'Certification Pilot');
-    update_option('blogdescription', 'Training for Professionals');
-    update_option('blog_public', '1');
-    update_option('cp_autopilot_v4_init', 'done', true);
+    try {
+        if (get_option('cp_autopilot_v4_init') === 'done') {
+            return;
+        }
+        if (file_exists(ABSPATH . 'index.html')) {
+            @unlink(ABSPATH . 'index.html');
+        }
+        update_option('woocommerce_default_customer_address', 'base');
+        update_option('blogname', 'Certification Pilot');
+        update_option('blogdescription', 'Training for Professionals');
+        update_option('blog_public', '1');
+        update_option('cp_autopilot_v4_init', 'done', true);
+    } catch (\Throwable $e) {}
 }, 20);
 
 // 3b. Automatically ensure current year's 10% OFF WooCommerce coupon exists (e.g. LEARN2027) — runs once per year
 add_action('init', function() {
-    $year = wp_date('Y');
-    if (get_option('cp_auto_coupon_year') === $year) {
-        return;
-    }
-    if (!class_exists('WC_Coupon') || !function_exists('wc_get_coupon_id_by_code')) {
-        return;
-    }
-    $code = 'LEARN' . $year;
-    // Set guard first so a slow/timed-out request can never retry-loop
-    update_option('cp_auto_coupon_year', $year, true);
     try {
+        $year = wp_date('Y');
+        if (get_option('cp_auto_coupon_year') === $year) {
+            return;
+        }
+        if (!class_exists('WC_Coupon') || !function_exists('wc_get_coupon_id_by_code')) {
+            return;
+        }
+        $code = 'LEARN' . $year;
+        update_option('cp_auto_coupon_year', $year, true);
         if (!wc_get_coupon_id_by_code($code)) {
             $coupon = new WC_Coupon();
             $coupon->set_code($code);
@@ -55,9 +56,7 @@ add_action('init', function() {
             $coupon->set_individual_use(false);
             $coupon->save();
         }
-    } catch (\Throwable $e) {
-        // Silently skip so frontend never breaks
-    }
+    } catch (\Throwable $e) {}
 }, 25);
 
 // 4. Disable WordPress Emoji bloat (saves 2 requests + inline JS/CSS)
