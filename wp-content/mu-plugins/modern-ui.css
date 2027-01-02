@@ -1,42 +1,53 @@
 /**
- * Certification Pilot - v5.0 Modern EdTech Design System (LearnersKart Reference)
- * Clean SaaS Aesthetics, Full Dark Navy Footer, Instant First Paint, Zero Layout Bugs
+ * Certification Pilot - v6.0 Strict Two-Color Gradient UI System
+ * Signature Palette ONLY: Royal Blue (#2563EB) -> Electric Violet (#7C3AED)
+ * Neutrals: White (#FFFFFF), Slate (#F8FAFC / #E2E8F0 / #64748B / #0F172A / #0B1020)
  */
 
 :root {
-  --cp-primary: #0284c7;
-  --cp-primary-hover: #0369a1;
-  --cp-primary-gradient: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-  --cp-accent-amber: #f59e0b;
-  --cp-accent-amber-hover: #d97706;
-  --cp-accent-orange: #ea580c;
-  --cp-secondary: #0f172a;
-  --cp-navy-dark: #0b1120;
-  --cp-navy-surface: #111827;
-  --cp-navy-border: rgba(148, 163, 184, 0.16);
-  --cp-accent: #38bdf8;
-  --cp-accent-green: #10b981;
+  /* Strict Two-Color Brand System */
+  --cp-c1: #2563eb;
+  --cp-c2: #7c3aed;
+  --cp-c1-dark: #1d4ed8;
+  --cp-c2-dark: #6d28d9;
+  --cp-grad: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  --cp-grad-h: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%);
+  --cp-grad-hover: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 100%);
+  --cp-grad-soft: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
+  --cp-grad-glow: 0 8px 22px -4px rgba(79, 70, 229, 0.36);
+  --cp-grad-glow-lg: 0 14px 30px -6px rgba(79, 70, 229, 0.44);
+  --cp-ring: 0 0 0 3px rgba(37, 99, 235, 0.22);
+
+  /* Clean Neutrals */
+  --cp-ink: #0f172a;
+  --cp-text: #334155;
+  --cp-muted: #64748b;
   --cp-surface: #ffffff;
-  --cp-surface-subtle: #f8fafc;
-  --cp-border: rgba(226, 232, 240, 0.9);
-  --cp-border-hover: rgba(2, 132, 199, 0.4);
-  --cp-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-  --cp-shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-  --cp-shadow-lg: 0 20px 45px -10px rgba(15, 23, 42, 0.12), 0 10px 20px -8px rgba(15, 23, 42, 0.04);
+  --cp-surface-alt: #f8fafc;
+  --cp-border: #e2e8f0;
+  --cp-navy: #0b1020;
+  --cp-navy-card: #11182c;
+  --cp-navy-border: rgba(148, 163, 184, 0.18);
+
+  /* Shape & Motion */
   --cp-radius-sm: 10px;
   --cp-radius-md: 16px;
   --cp-radius-lg: 22px;
   --cp-radius-full: 9999px;
+  --cp-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --cp-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --cp-shadow-md: 0 10px 26px -6px rgba(15, 23, 42, 0.08);
+  --cp-shadow-lg: 0 20px 44px -10px rgba(15, 23, 42, 0.13);
   --cp-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 /* ==========================================================================
-   Global Base & Instant Visibility (eliminates blank white Elementor gaps!)
+   Global Base & Instant Paint
    ========================================================================== */
 html, body {
   font-family: var(--cp-font) !important;
-  color: #334155;
-  background-color: #ffffff;
+  color: var(--cp-text);
+  background-color: var(--cp-surface);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   letter-spacing: -0.01em;
@@ -55,18 +66,30 @@ h1, h2, h3, h4, h5, h6,
 }
 
 ::selection {
-  background: var(--cp-primary);
+  background: var(--cp-c1);
   color: #ffffff;
 }
 
+/* Subtle accent highlight classes */
+.sc_heading .thim-color,
+.thim-color,
+.cp-hero-highlight {
+  background: var(--cp-grad) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
 /* ==========================================================================
-   Top Announcement Bar (Full-Width LearnersKart Gradient Style!)
+   Top Announcement Bar (Full-Width Two-Color Gradient)
    ========================================================================== */
 .elementor-14400 .elementor-element.elementor-element-bba25e1 {
-  background: linear-gradient(90deg, #d97706 0%, #0d9488 48%, #0284c7 100%) !important;
-  padding: 6px 16px !important;
+  background: var(--cp-grad-h) !important;
+  padding: 7px 16px !important;
   min-height: 44px !important;
   position: relative !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
 
 .elementor-14400 .elementor-element.elementor-element-bba25e1 > .e-con-inner {
@@ -77,7 +100,7 @@ h1, h2, h3, h4, h5, h6,
   justify-content: center !important;
   flex-wrap: wrap !important;
   gap: 14px !important;
-  padding: 0 36px 0 0 !important;
+  padding: 0 40px 0 0 !important;
 }
 
 .elementor-14400 .elementor-element.elementor-element-ec69adc,
@@ -102,31 +125,32 @@ div[class*="yellowTopHeader"] {
 }
 
 .yellowTopHeader a {
-  color: #fef08a !important;
+  color: #ffffff !important;
   font-weight: 700 !important;
   text-decoration: underline !important;
-  text-underline-offset: 2px;
-  transition: opacity 0.2s ease;
+  text-underline-offset: 3px;
+  transition: opacity 0.18s ease;
 }
 
 .yellowTopHeader a:hover {
-  opacity: 0.85;
+  opacity: 0.82;
 }
 
 .cp-promo-badge {
-  display: inline-block;
-  background: rgba(255, 255, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.2);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 6px;
-  padding: 1px 8px;
+  padding: 2px 9px;
   font-size: 11.5px;
   font-weight: 800;
-  letter-spacing: 0.05em;
-  margin: 0 2px;
+  letter-spacing: 0.06em;
+  margin: 0 3px;
 }
 
-/* Country / City Selects - Crisp Readable Glass Pills */
+/* Country / City Selects - Frosted White-Border Pills with Custom Chevron */
 .elementor-element-1997676 #locationForm {
   display: inline-flex !important;
   align-items: center !important;
@@ -136,58 +160,63 @@ div[class*="yellowTopHeader"] {
 
 .elementor-element-1997676 select,
 .elementor-element-bba25e1 select {
-  background: rgba(15, 23, 42, 0.35) !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: rgba(255, 255, 255, 0.16)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
+    no-repeat right 11px center !important;
   color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.45) !important;
-  border-radius: 9999px !important;
-  padding: 4px 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  border-radius: var(--cp-radius-full) !important;
+  padding: 4px 30px 4px 13px !important;
   height: 30px !important;
   font-size: 12px !important;
   font-weight: 600 !important;
   font-family: var(--cp-font) !important;
   cursor: pointer !important;
   outline: none !important;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .elementor-element-1997676 select:hover,
 .elementor-element-1997676 select:focus {
-  background: rgba(15, 23, 42, 0.55) !important;
+  background-color: rgba(255, 255, 255, 0.28) !important;
   border-color: #ffffff !important;
 }
 
 .elementor-element-1997676 select option {
-  background: #0f172a !important;
+  background: var(--cp-navy) !important;
   color: #ffffff !important;
 }
 
-/* Dismiss button on top bar */
+/* Circular Dismiss Icon Button */
 .cp-topbar-close {
   position: absolute;
   right: 14px;
   top: 50%;
   transform: translateY(-50%);
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(15, 23, 42, 0.22);
+  background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s ease;
+  transition: all 0.2s var(--cp-ease);
 }
 
 .cp-topbar-close:hover {
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-50%) scale(1.08);
 }
 
 /* ==========================================================================
-   Header & Pill Navigation (LearnersKart SaaS Style!)
+   Header & Navigation (Clean SaaS + Crisp Icon Buttons)
    ========================================================================== */
 .thim-ekit__header {
   position: sticky !important;
@@ -195,7 +224,7 @@ div[class*="yellowTopHeader"] {
   z-index: 999 !important;
   background: rgba(255, 255, 255, 0.98) !important;
   border-bottom: 1px solid var(--cp-border) !important;
-  box-shadow: 0 2px 16px rgba(15, 23, 42, 0.05) !important;
+  box-shadow: 0 2px 18px rgba(15, 23, 42, 0.05) !important;
 }
 
 .thim-ekit__header .e-con,
@@ -215,7 +244,6 @@ div[class*="yellowTopHeader"] {
   z-index: 10050 !important;
 }
 
-/* Desktop Nav Links */
 .thim-ekits-menu__nav {
   display: flex !important;
   align-items: center !important;
@@ -227,44 +255,57 @@ div[class*="yellowTopHeader"] {
   font-family: var(--cp-font) !important;
   font-size: 13.5px !important;
   font-weight: 600 !important;
-  color: #1e293b !important;
+  color: var(--cp-text) !important;
   padding: 8px 13px !important;
-  border-radius: 9999px !important;
+  border-radius: var(--cp-radius-full) !important;
   line-height: 1.2 !important;
   white-space: nowrap !important;
-  transition: all 0.2s ease !important;
+  transition: all 0.2s var(--cp-ease) !important;
 }
 
 .thim-ekits-menu__nav > li > a.thim-ekits-menu__nav-link:hover,
 .navbar-main-menu > li > a:hover {
-  color: var(--cp-primary) !important;
-  background: rgba(2, 132, 199, 0.08) !important;
+  color: var(--cp-c1) !important;
+  background: var(--cp-grad-soft) !important;
 }
 
-/* LearnersKart-style "All Courses" Blue Pill */
+/* "All Courses" Signature Two-Color Gradient Pill + Grid Icon */
 .thim-ekits-menu__nav > li.menu-item-29227 > a.thim-ekits-menu__nav-link {
-  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  background: var(--cp-grad) !important;
   color: #ffffff !important;
   padding: 9px 18px !important;
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28) !important;
+  box-shadow: var(--cp-grad-glow) !important;
+}
+
+.thim-ekits-menu__nav > li.menu-item-29227 > a.thim-ekits-menu__nav-link::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1.5'/%3E%3C/svg%3E") no-repeat center / contain;
+  flex-shrink: 0;
 }
 
 .thim-ekits-menu__nav > li.menu-item-29227 > a.thim-ekits-menu__nav-link:hover {
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  background: var(--cp-grad-hover) !important;
   color: #ffffff !important;
   transform: translateY(-1px);
+  box-shadow: var(--cp-grad-glow-lg) !important;
 }
 
-/* Subtle Home Accent Pill (matches LearnersKart visual rhythm) */
+/* "Home" Soft Tinted Pill (strictly inside two-color palette!) */
 .thim-ekits-menu__nav > li.menu-item-29228 > a.thim-ekits-menu__nav-link {
-  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%) !important;
-  color: #ffffff !important;
-  padding: 9px 16px !important;
-  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.24) !important;
+  background: var(--cp-grad-soft) !important;
+  color: var(--cp-c1) !important;
+  border: 1px solid rgba(37, 99, 235, 0.22) !important;
+  padding: 8px 15px !important;
 }
 
 .thim-ekits-menu__nav > li.menu-item-29228 > a.thim-ekits-menu__nav-link:hover {
-  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important;
+  background: var(--cp-grad) !important;
+  border-color: transparent !important;
   color: #ffffff !important;
 }
 
@@ -273,7 +314,7 @@ div[class*="yellowTopHeader"] {
 .sub-menu {
   background: #ffffff !important;
   border: 1px solid var(--cp-border) !important;
-  border-radius: 14px !important;
+  border-radius: var(--cp-radius-md) !important;
   box-shadow: var(--cp-shadow-lg) !important;
   padding: 8px !important;
 }
@@ -283,43 +324,86 @@ div[class*="yellowTopHeader"] {
   font-family: var(--cp-font) !important;
   font-size: 13.5px !important;
   font-weight: 500 !important;
-  color: #334155 !important;
+  color: var(--cp-text) !important;
   padding: 9px 14px !important;
-  border-radius: 8px !important;
-  transition: all 0.18s ease !important;
+  border-radius: 9px !important;
+  transition: all 0.16s ease !important;
 }
 
 .thim-ekits-menu__dropdown li a:hover,
 .sub-menu li a:hover {
-  background: rgba(2, 132, 199, 0.08) !important;
-  color: var(--cp-primary) !important;
+  background: var(--cp-grad-soft) !important;
+  color: var(--cp-c1) !important;
+}
+
+/* Crisp Circular Header Icon Buttons (Search & Cart) */
+.thim-ekits-search-form__popup .modalbutton,
+.elementor-element-8e48ef2 .modalbutton,
+.thim-ekits-mini-cart__wrapper .thim-ekits-mini-cart__toggle,
+.thim-ekit__header .cart-header,
+.thim-ekit__header a.cart-contents {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background: var(--cp-surface-alt) !important;
+  border: 1px solid var(--cp-border) !important;
+  color: var(--cp-ink) !important;
+  position: relative !important;
+  transition: all 0.2s var(--cp-ease) !important;
+}
+
+.thim-ekits-search-form__popup .modalbutton:hover,
+.elementor-element-8e48ef2 .modalbutton:hover,
+.thim-ekits-mini-cart__wrapper .thim-ekits-mini-cart__toggle:hover,
+.thim-ekit__header .cart-header:hover {
+  background: var(--cp-grad) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: var(--cp-grad-glow) !important;
+}
+
+.thim-ekits-search-form__popup .modalbutton:hover svg,
+.thim-ekits-search-form__popup .modalbutton:hover i,
+.thim-ekits-mini-cart__toggle:hover i,
+.thim-ekits-mini-cart__toggle:hover svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* Cart Counter Badge - Signature Gradient */
+.thim-ekits-mini-cart__count,
+.cart-items-number,
+.header-info-cart .items-number {
+  background: var(--cp-grad) !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  min-width: 19px !important;
+  height: 19px !important;
+  line-height: 15px !important;
+  border-radius: 50% !important;
 }
 
 /* ==========================================================================
-   Header Auth Group: Outlined Login + Solid Blue Register (LearnersKart!)
+   Header Auth Buttons: Outlined Login + Solid Gradient Register
    ========================================================================== */
 .elementor-14400 .elementor-element.elementor-element-3bff642,
 .elementor-14400 .elementor-element.elementor-element-3bff642 > .elementor-widget-container,
 .elementor-element-3bff642,
 .elementor-element-3bff642 > .elementor-widget-container,
 .elementor-widget-thim-login-popup,
-.elementor-widget-thim-login-popup > .elementor-widget-container {
-  background: transparent !important;
-  box-shadow: none !important;
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-}
-
+.elementor-widget-thim-login-popup > .elementor-widget-container,
 .thim-link-login,
 .thim-login-popup {
   background: transparent !important;
   box-shadow: none !important;
   border: none !important;
+  border-radius: 0 !important;
   padding: 0 !important;
   margin: 0 !important;
   display: inline-flex !important;
@@ -335,67 +419,81 @@ a.button-login {
   align-items: center !important;
   justify-content: center !important;
   gap: 6px !important;
-  height: 36px !important;
+  height: 38px !important;
   padding: 0 16px !important;
   background: #ffffff !important;
-  color: #0284c7 !important;
+  color: var(--cp-c1) !important;
   font-family: var(--cp-font) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
-  border-radius: 9999px !important;
-  border: 1.5px solid #cbd5e1 !important;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05) !important;
+  border-radius: var(--cp-radius-full) !important;
+  border: 1.5px solid rgba(37, 99, 235, 0.35) !important;
+  box-shadow: var(--cp-shadow-sm) !important;
   text-decoration: none !important;
   line-height: 1 !important;
   white-space: nowrap !important;
-  transition: all 0.2s ease !important;
+  transition: all 0.2s var(--cp-ease) !important;
 }
 
 .thim-link-login a.login::before,
 .thim-login-popup a.login::before {
   content: "" !important;
-  display: inline-block !important;
-  width: 13px !important;
-  height: 13px !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230284c7' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E") !important;
-  background-repeat: no-repeat !important;
-  background-size: contain !important;
+  width: 14px !important;
+  height: 14px !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E") no-repeat center / contain !important;
   flex-shrink: 0 !important;
 }
 
 .thim-link-login a.login:hover,
 .thim-login-popup a.login:hover {
-  border-color: #0284c7 !important;
-  background: #f0f9ff !important;
-  color: #0369a1 !important;
+  border-color: var(--cp-c2) !important;
+  background: var(--cp-grad-soft) !important;
+  color: var(--cp-c2) !important;
   transform: translateY(-1px) !important;
 }
 
-/* Solid Blue Register Pill */
+.thim-link-login a.login:focus-visible {
+  box-shadow: var(--cp-ring) !important;
+  outline: none !important;
+}
+
 .cp-register-btn {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  height: 36px !important;
+  gap: 6px !important;
+  height: 38px !important;
   padding: 0 18px !important;
-  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  background: var(--cp-grad) !important;
   color: #ffffff !important;
   font-family: var(--cp-font) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
-  border-radius: 9999px !important;
+  border-radius: var(--cp-radius-full) !important;
   text-decoration: none !important;
   line-height: 1 !important;
   white-space: nowrap !important;
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28) !important;
-  transition: all 0.2s ease !important;
+  box-shadow: var(--cp-grad-glow) !important;
+  transition: all 0.2s var(--cp-ease) !important;
+}
+
+.cp-register-btn::after {
+  content: "";
+  width: 13px;
+  height: 13px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3Cpolyline points='12 5 19 12 12 19'/%3E%3C/svg%3E") no-repeat center / contain;
+  transition: transform 0.2s var(--cp-ease);
 }
 
 .cp-register-btn:hover {
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  background: var(--cp-grad-hover) !important;
   color: #ffffff !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.36) !important;
+  box-shadow: var(--cp-grad-glow-lg) !important;
+}
+
+.cp-register-btn:hover::after {
+  transform: translateX(3px);
 }
 
 @media (max-width: 1100px) {
@@ -405,29 +503,30 @@ a.button-login {
 }
 
 /* ==========================================================================
-   Hero Section - Clean LearnersKart Split SaaS Design
+   Hero Section - Clean Two-Color Gradient SaaS Layout
    ========================================================================== */
 .elementor-element-9757aa5 {
-  background: radial-gradient(circle at 82% 20%, rgba(14, 165, 233, 0.11) 0%, rgba(255, 255, 255, 0) 48%),
-              linear-gradient(180deg, #f8fbff 0%, #ffffff 100%) !important;
-  padding-top: 44px !important;
-  padding-bottom: 52px !important;
+  background: radial-gradient(circle at 86% 18%, rgba(124, 58, 237, 0.1) 0%, rgba(255, 255, 255, 0) 42%),
+              radial-gradient(circle at 12% 85%, rgba(37, 99, 235, 0.08) 0%, rgba(255, 255, 255, 0) 40%),
+              linear-gradient(180deg, #f8faff 0%, #ffffff 100%) !important;
+  padding-top: 46px !important;
+  padding-bottom: 54px !important;
 }
 
 .cp-hero-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: #e0f2fe;
-  color: #0369a1;
-  border: 1px solid #bae6fd;
-  border-radius: 9999px;
-  padding: 5px 14px;
+  gap: 8px;
+  background: var(--cp-grad-soft);
+  color: var(--cp-c2);
+  border: 1px solid rgba(79, 70, 229, 0.22);
+  border-radius: var(--cp-radius-full);
+  padding: 6px 15px;
   font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .elementor-element-6df0924 .title,
@@ -436,23 +535,17 @@ a.button-login {
   font-size: clamp(32px, 4.1vw, 48px) !important;
   font-weight: 800 !important;
   line-height: 1.15 !important;
-  letter-spacing: -0.03em !important;
-  color: #0f172a !important;
+  letter-spacing: -0.032em !important;
+  color: var(--cp-ink) !important;
   margin: 0 0 14px !important;
-}
-
-.cp-hero-highlight {
-  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 .cp-hero-subcopy {
   font-size: 16px;
   line-height: 1.65;
-  color: #475569;
-  max-width: 500px;
-  margin: 0 0 24px;
+  color: var(--cp-muted);
+  max-width: 510px;
+  margin: 0 0 26px;
 }
 
 .cp-hero-actions {
@@ -462,55 +555,85 @@ a.button-login {
   gap: 12px;
 }
 
-/* Primary Hero CTA (LearnersKart Gold/Amber Pop!) */
-.elementor-element-30d7dc3 a.widget-button {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+/* Unified Site-Wide Primary Buttons (strictly 2-color gradient!) */
+.elementor-element-30d7dc3 a.widget-button,
+a.elementor-button,
+.elementor-button,
+.thim-button,
+.elementor-25589 button[type="submit"],
+.elementor-25589 input[type="submit"],
+#thim-popup-login input[type="submit"] {
+  background: var(--cp-grad) !important;
   color: #ffffff !important;
   border-radius: 12px !important;
   padding: 13px 26px !important;
   font-family: var(--cp-font) !important;
-  font-size: 15px !important;
+  font-size: 14.5px !important;
   font-weight: 700 !important;
   border: none !important;
-  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.34) !important;
+  box-shadow: var(--cp-grad-glow) !important;
   display: inline-flex !important;
   align-items: center !important;
+  justify-content: center !important;
   gap: 8px !important;
-  transition: all 0.22s ease !important;
+  cursor: pointer !important;
+  transition: all 0.22s var(--cp-ease) !important;
 }
 
-.elementor-element-30d7dc3 a.widget-button:hover {
+.elementor-element-30d7dc3 a.widget-button:hover,
+a.elementor-button:hover,
+.elementor-button:hover,
+.thim-button:hover,
+.elementor-25589 button[type="submit"]:hover,
+.elementor-25589 input[type="submit"]:hover,
+#thim-popup-login input[type="submit"]:hover {
+  background: var(--cp-grad-hover) !important;
+  color: #ffffff !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 12px 26px rgba(217, 119, 6, 0.42) !important;
+  box-shadow: var(--cp-grad-glow-lg) !important;
 }
 
+.elementor-element-30d7dc3 a.widget-button i,
+a.elementor-button i {
+  transition: transform 0.2s var(--cp-ease) !important;
+}
+
+.elementor-element-30d7dc3 a.widget-button:hover i,
+a.elementor-button:hover i {
+  transform: translateX(3px) !important;
+}
+
+/* Secondary Outlined Hero Button */
 .cp-hero-secondary-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 7px;
   padding: 12px 24px;
   background: #ffffff;
-  color: #0f172a !important;
+  color: var(--cp-ink) !important;
   font-family: var(--cp-font);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   border-radius: 12px;
-  border: 1.5px solid #cbd5e1;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  border: 1.5px solid var(--cp-border);
+  box-shadow: var(--cp-shadow-sm);
   text-decoration: none !important;
-  transition: all 0.22s ease;
+  transition: all 0.22s var(--cp-ease);
 }
 
 .cp-hero-secondary-btn:hover {
-  border-color: #0284c7;
-  color: #0284c7 !important;
+  border-color: var(--cp-c1);
+  color: var(--cp-c1) !important;
+  background: var(--cp-grad-soft);
   transform: translateY(-2px);
 }
 
-/* Hero Image & Floating Rating Badge (Cleanly placed at Top-Left!) */
+/* Hero Image & Floating Rating Card (Gradient Score Pill!) */
 .elementor-element-099305c img {
-  border-radius: 20px !important;
-  box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.14) !important;
+  border-radius: var(--cp-radius-lg) !important;
+  box-shadow: 0 22px 48px -12px rgba(37, 99, 235, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
   max-width: 100% !important;
   height: auto !important;
   display: block !important;
@@ -522,9 +645,9 @@ a.button-login {
   bottom: auto !important;
   padding: 8px 14px !important;
   border-radius: 14px !important;
-  background: rgba(255, 255, 255, 0.97) !important;
-  border: 1px solid #e2e8f0 !important;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12) !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 1px solid var(--cp-border) !important;
+  box-shadow: var(--cp-shadow-lg) !important;
   display: inline-flex !important;
   flex-direction: row !important;
   align-items: center !important;
@@ -533,27 +656,28 @@ a.button-login {
 }
 
 .elementor-element-d59db86 .elementor-heading-title {
-  background: #dcfce7 !important;
-  color: #15803d !important;
-  font-size: 13.5px !important;
+  background: var(--cp-grad) !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
   font-weight: 800 !important;
-  padding: 4px 10px !important;
-  border-radius: 8px !important;
+  padding: 5px 10px !important;
+  border-radius: 9px !important;
   line-height: 1.2 !important;
   margin: 0 !important;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3) !important;
 }
 
 .elementor-element-92da071 .title {
   font-size: 12px !important;
   font-weight: 700 !important;
-  color: #0f172a !important;
+  color: var(--cp-ink) !important;
   margin: 0 0 2px !important;
   line-height: 1.2 !important;
 }
 
 .elementor-element-92da071 .sub-heading p {
   font-size: 11px !important;
-  color: #64748b !important;
+  color: var(--cp-muted) !important;
   margin: 0 !important;
   line-height: 1.2 !important;
 }
@@ -565,37 +689,79 @@ a.button-login {
   }
 }
 
-/* Remove old leftover hero widgets */
 .elementor-element-1a702ae,
 .elementor-element-744e469 {
   display: none !important;
 }
 
 /* ==========================================================================
-   Feature Cards, Course Cards & Blog Cards
+   Feature Cards & Icon Badges (Unified Gradient Hover)
    ========================================================================== */
 .elementor-element-c288547 .e-con {
   background: #ffffff !important;
   border: 1px solid var(--cp-border) !important;
-  border-radius: 16px !important;
+  border-radius: var(--cp-radius-md) !important;
   box-shadow: var(--cp-shadow-sm) !important;
-  padding: 20px !important;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+  padding: 22px 20px !important;
+  transition: all 0.25s var(--cp-ease) !important;
 }
 
 .elementor-element-c288547 .e-con:hover {
   transform: translateY(-4px) !important;
   box-shadow: var(--cp-shadow-md) !important;
-  border-color: var(--cp-border-hover) !important;
+  border-color: rgba(79, 70, 229, 0.35) !important;
 }
 
+.elementor-widget-icon-box .boxes-icon,
+.smicon-box .boxes-icon,
+.elementor-icon-box-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  border-radius: 14px !important;
+  background: var(--cp-grad-soft) !important;
+  border: 1px solid rgba(37, 99, 235, 0.14) !important;
+  color: var(--cp-c1) !important;
+  fill: var(--cp-c1) !important;
+  padding: 0 !important;
+  transition: all 0.25s var(--cp-ease) !important;
+}
+
+.elementor-widget-icon-box:hover .boxes-icon,
+.smicon-box:hover .boxes-icon,
+.elementor-element-c288547 .e-con:hover .elementor-icon-box-icon {
+  background: var(--cp-grad) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  transform: scale(1.06) !important;
+  box-shadow: var(--cp-grad-glow) !important;
+}
+
+.elementor-widget-icon-box:hover .boxes-icon i,
+.elementor-widget-icon-box:hover .boxes-icon svg,
+.elementor-element-c288547 .e-con:hover .elementor-icon-box-icon svg,
+.elementor-element-c288547 .e-con:hover .elementor-icon-box-icon i {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* ==========================================================================
+   Course Cards, Badges, Prices & Sort Dropdown
+   ========================================================================== */
 .course-item,
 .thim-ekits-course__inner,
 .elementor-22044 .e-con-parent,
 .lp-archive-courses .course-item {
-  border-radius: 16px !important;
+  border-radius: var(--cp-radius-md) !important;
+  border: 1px solid var(--cp-border) !important;
+  background: #ffffff !important;
+  box-shadow: var(--cp-shadow-sm) !important;
   overflow: hidden !important;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+  transition: all 0.25s var(--cp-ease) !important;
 }
 
 .course-item:hover,
@@ -603,21 +769,41 @@ a.button-login {
 .lp-archive-courses .course-item:hover {
   transform: translateY(-5px) !important;
   box-shadow: var(--cp-shadow-lg) !important;
+  border-color: rgba(79, 70, 229, 0.35) !important;
 }
 
-/* Fix double dropdown arrow on /courses/ sort select */
+.course-item .badge,
+.term-best-seller,
+.course-badge {
+  background: var(--cp-grad) !important;
+  color: #ffffff !important;
+  border-radius: var(--cp-radius-full) !important;
+  padding: 4px 11px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+.course-price,
+.price,
+.course-price .price {
+  color: var(--cp-c1) !important;
+  font-weight: 800 !important;
+}
+
 .thim-course-order select,
 .learn-press-courses-header select {
   appearance: none !important;
   -webkit-appearance: none !important;
-  -moz-appearance: none !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
-  background-repeat: no-repeat !important;
-  background-position: right 12px center !important;
-  padding-right: 34px !important;
+  border: 1px solid var(--cp-border) !important;
+  border-radius: 10px !important;
+  background: #ffffff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
+    no-repeat right 12px center !important;
+  padding: 8px 34px 8px 14px !important;
+  font-family: var(--cp-font) !important;
+  font-weight: 600 !important;
 }
 
-/* Clean Blog Card Images */
 .thim-ekits-post__thumbnail img,
 .post-item img {
   object-fit: cover !important;
@@ -625,34 +811,36 @@ a.button-login {
 }
 
 /* ==========================================================================
-   Testimonials Slider - Push Arrows OUTSIDE Cards (Zero Text Overlap!)
+   Circular Carousel Arrow Icon Buttons (Outside Cards!)
    ========================================================================== */
 .thim-slider-nav {
   background: #ffffff !important;
-  color: #0f172a !important;
-  width: 40px !important;
-  height: 40px !important;
+  color: var(--cp-c1) !important;
+  width: 42px !important;
+  height: 42px !important;
   border-radius: 50% !important;
-  border: 1px solid #e2e8f0 !important;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1) !important;
+  border: 1px solid var(--cp-border) !important;
+  box-shadow: var(--cp-shadow-md) !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  transition: all 0.2s ease !important;
+  transition: all 0.22s var(--cp-ease) !important;
 }
 
 .thim-slider-nav:hover {
-  background: #0284c7 !important;
+  background: var(--cp-grad) !important;
   color: #ffffff !important;
-  border-color: #0284c7 !important;
+  border-color: transparent !important;
+  transform: scale(1.06) !important;
+  box-shadow: var(--cp-grad-glow) !important;
 }
 
 .thim-slider-nav.thim-slider-nav-prev {
-  left: -22px !important;
+  left: -24px !important;
 }
 
 .thim-slider-nav.thim-slider-nav-next {
-  right: -22px !important;
+  right: -24px !important;
 }
 
 @media (max-width: 1280px) {
@@ -661,25 +849,45 @@ a.button-login {
 }
 
 /* ==========================================================================
-   Login Modal - Modern Card with Visible Close (×) & Register Link
+   Login Modal - Gradient Accent Bar, Circular Close Icon & Focus Ring
    ========================================================================== */
 #thim-popup-login .thim-login-container {
   position: relative !important;
   border-radius: 20px !important;
+  border-top: 4px solid transparent !important;
+  background-image: linear-gradient(#ffffff, #ffffff), var(--cp-grad-h) !important;
+  background-origin: border-box !important;
+  background-clip: padding-box, border-box !important;
   box-shadow: 0 25px 60px rgba(15, 23, 42, 0.35) !important;
   overflow: hidden !important;
+}
+
+#thim-popup-login input[type="text"],
+#thim-popup-login input[type="password"],
+#thim-popup-login input[type="email"] {
+  border-radius: 10px !important;
+  border: 1.5px solid var(--cp-border) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+#thim-popup-login input[type="text"]:focus,
+#thim-popup-login input[type="password"]:focus,
+#thim-popup-login input[type="email"]:focus {
+  border-color: var(--cp-c1) !important;
+  box-shadow: var(--cp-ring) !important;
+  outline: none !important;
 }
 
 .cp-login-close-btn {
   position: absolute;
   top: 14px;
   right: 14px;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
-  color: #475569;
+  border: 1px solid var(--cp-border);
+  background: var(--cp-surface-alt);
+  color: var(--cp-muted);
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
@@ -687,36 +895,48 @@ a.button-login {
   align-items: center;
   justify-content: center;
   z-index: 20;
-  transition: all 0.2s ease;
+  transition: all 0.2s var(--cp-ease);
 }
 
 .cp-login-close-btn:hover {
-  background: #e2e8f0;
-  color: #0f172a;
+  background: var(--cp-grad);
+  border-color: transparent;
+  color: #ffffff;
+  transform: rotate(90deg);
 }
 
 .cp-login-register-cta {
   text-align: center;
   margin-top: 14px;
   padding-top: 14px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--cp-border);
   font-size: 13.5px;
-  color: #64748b;
+  color: var(--cp-muted);
 }
 
 .cp-login-register-cta a {
-  color: #0284c7 !important;
+  color: var(--cp-c1) !important;
   font-weight: 700 !important;
   text-decoration: none !important;
 }
 
 .cp-login-register-cta a:hover {
+  color: var(--cp-c2) !important;
   text-decoration: underline !important;
 }
 
 /* ==========================================================================
-   FULL DARK NAVY FOOTER (Fixes invisible headings & broken icon circles!)
+   Full Dark Navy Footer with Two-Color Gradient Accent & Circular Icons
    ========================================================================== */
+footer#colophon,
+.site-footer,
+.thim-ekit__footer {
+  border-top: 3px solid transparent !important;
+  background-image: linear-gradient(#0b1020, #0b1020), var(--cp-grad-h) !important;
+  background-origin: border-box !important;
+  background-clip: padding-box, border-box !important;
+}
+
 footer#colophon,
 .site-footer,
 .thim-ekit__footer,
@@ -726,17 +946,15 @@ footer#colophon,
 .elementor-25589 .e-con.e-parent,
 .elementor-25589 .e-con.e-child,
 .elementor-element-2c06f86 {
-  background: #0b1120 !important;
-  background-color: #0b1120 !important;
+  background-color: var(--cp-navy) !important;
   color: #cbd5e1 !important;
 }
 
 .elementor-25589 .elementor-divider-separator,
 .thim-ekit__footer hr {
-  border-color: rgba(148, 163, 184, 0.16) !important;
+  border-color: var(--cp-navy-border) !important;
 }
 
-/* All Footer Headings Crisp White */
 .elementor-25589 h1,
 .elementor-25589 h2,
 .elementor-25589 h3,
@@ -752,35 +970,29 @@ footer#colophon,
   font-weight: 700 !important;
 }
 
-/* Footer Text & Links High Contrast */
 .elementor-25589 p,
 .elementor-25589 span,
 .elementor-25589 li,
 .elementor-25589 .elementor-icon-list-text,
 .elementor-25589 .heading__primary,
-.elementor-25589 .desc-icon-box {
-  color: #cbd5e1 !important;
-}
-
+.elementor-25589 .desc-icon-box,
 .elementor-25589 a,
 .thim-ekit__footer a {
   color: #cbd5e1 !important;
-  transition: color 0.18s ease !important;
 }
 
 .elementor-25589 a:hover,
 .thim-ekit__footer a:hover {
-  color: #38bdf8 !important;
+  color: #93c5fd !important;
   text-decoration: underline !important;
 }
 
-/* Footer Contact Boxes & Quick Contact Card */
+/* Dark Quick Contact Card & Inputs */
 .elementor-25589 .elementor-element-a0441fc,
-.elementor-25589 .e-con[style*="border"],
 .elementor-25589 form.wpcf7-form {
-  background: #111827 !important;
-  border: 1px solid rgba(148, 163, 184, 0.18) !important;
-  border-radius: 14px !important;
+  background: var(--cp-navy-card) !important;
+  border: 1px solid var(--cp-navy-border) !important;
+  border-radius: 16px !important;
   padding: 18px !important;
 }
 
@@ -789,10 +1001,18 @@ footer#colophon,
 .elementor-25589 input[type="tel"],
 .elementor-25589 select,
 .elementor-25589 textarea {
-  background: #1e293b !important;
-  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  background: #172038 !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
   color: #f8fafc !important;
   border-radius: 10px !important;
+}
+
+.elementor-25589 input:focus,
+.elementor-25589 select:focus,
+.elementor-25589 textarea:focus {
+  border-color: var(--cp-c1) !important;
+  box-shadow: var(--cp-ring) !important;
+  outline: none !important;
 }
 
 .elementor-25589 input::placeholder,
@@ -800,7 +1020,7 @@ footer#colophon,
   color: #94a3b8 !important;
 }
 
-/* Fix Clipped / Misaligned Footer Social & Flag Icon Circles! */
+/* Circular Centered Footer Social & Flag Icon Buttons */
 .elementor-25589 .smicon-box.iconbox-left {
   display: flex !important;
   align-items: center !important;
@@ -811,15 +1031,16 @@ footer#colophon,
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 36px !important;
-  height: 36px !important;
-  min-width: 36px !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
   border-radius: 50% !important;
-  background: rgba(56, 189, 248, 0.14) !important;
-  border: 1px solid rgba(56, 189, 248, 0.25) !important;
+  background: rgba(37, 99, 235, 0.16) !important;
+  border: 1px solid rgba(124, 58, 237, 0.32) !important;
   padding: 0 !important;
   margin: 0 !important;
   flex-shrink: 0 !important;
+  transition: all 0.22s var(--cp-ease) !important;
 }
 
 .elementor-25589 .boxes-icon .inner-icon,
@@ -837,30 +1058,33 @@ footer#colophon,
 
 .elementor-25589 .boxes-icon i,
 .elementor-25589 .boxes-icon svg {
-  color: #38bdf8 !important;
-  fill: #38bdf8 !important;
+  color: #93c5fd !important;
+  fill: #93c5fd !important;
   font-size: 15px !important;
   margin: 0 !important;
 }
 
 .elementor-25589 .boxes-icon:hover {
-  background: #0284c7 !important;
+  background: var(--cp-grad) !important;
+  border-color: transparent !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--cp-grad-glow) !important;
 }
 
-.elementor-25589 .boxes-icon:hover i {
+.elementor-25589 .boxes-icon:hover i,
+.elementor-25589 .boxes-icon:hover svg {
   color: #ffffff !important;
+  fill: #ffffff !important;
 }
 
-/* Remove dashed gray placeholder boxes in footer */
 .elementor-25589 .e-con-child {
-  border-color: rgba(148, 163, 184, 0.15) !important;
+  border-color: var(--cp-navy-border) !important;
 }
 
-/* Copyright Bottom Strip */
 .thim-copyright,
 .copyright-area {
-  background: #060a14 !important;
-  border-top: 1px solid rgba(148, 163, 184, 0.14) !important;
+  background: #060914 !important;
+  border-top: 1px solid var(--cp-navy-border) !important;
   color: #94a3b8 !important;
   padding: 16px 0 !important;
 }
