@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Certification Pilot — LearnersKart-Structured Fast Frontend
- * Description: Clean, blazing-fast, two-color gradient (#020a12) templates matching LearnersKart's structure and content across Home, About, Courses, Blogs, Contact, FAQs, Discounts & Policies — branded 100% as Certification Pilot.
+ * Description: Clean, blazing-fast, two-color gradient (#05041f) templates matching LearnersKart's structure and content across Home, About, Courses, Blogs, Contact, FAQs, Discounts & Policies — branded 100% as Certification Pilot.
  * Version: 1.0.0
  * Author: Antigravity
  */
