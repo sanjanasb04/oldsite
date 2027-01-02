@@ -232,7 +232,8 @@ add_action('template_redirect', function() {
         ];
         $html = str_replace(array_keys($direct_replacements), array_values($direct_replacements), $html);
 
-        // 7c-2. Regex full-path replacements for old logos & legacy course placeholder images
+        // 7c-2. Regex full-path replacements for old logos, legacy course placeholders & corrupted blog image filenames
+        $html = preg_replace('/(wp-content\/uploads\/[^"\'\s,]*?)Certification(?:\s|%20)Pilot([^"\'\s,]*?\.(?:jpe?g|png|webp))/i', '$1Learnerskart$2', $html);
         $html = preg_replace('/wp-content\/uploads\/\d{4}\/\d{2}\/cropped-hd-logo-1[^"\'\s,]*\.png/i', 'wp-content/uploads/2026/11/certification-pilot-logo-horizontal.png', $html);
         $html = preg_replace('/wp-content\/uploads\/\d{4}\/\d{2}\/(?:2149595847-1-1024x683|2149595847-666x450|WhatsApp-Image-2025-05-04-at-6\.33\.51-PM-666x450)\.jpe?g/i', 'wp-content/uploads/2026/11/pmp-v6.jpg', $html);
         $html = preg_replace('/wp-content\/uploads\/\d{4}\/\d{2}\/2149595850-666x450\.jpg/i', 'wp-content/uploads/2026/11/lssyb-v3.jpg', $html);

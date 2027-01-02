@@ -116,48 +116,96 @@ function cp_courses_data() {
     ];
 }
 
+function cp_resolve_blog_image($url) {
+    if (!$url) {
+        return '';
+    }
+    $uploads = wp_get_upload_dir();
+    $base_url = trailingslashit($uploads['baseurl']);
+    $base_dir = trailingslashit($uploads['basedir']);
+
+    // Check if the URL has legacy "Certification Pilot" space-corrupted filename
+    $candidates = [$url];
+    if (strpos($url, 'Certification Pilot') !== false || strpos($url, 'Certification%20Pilot') !== false) {
+        foreach (['Learnerskart', 'LearnersKart', 'learnerskart'] as $variant) {
+            $candidates[] = str_replace(['Certification Pilot', 'Certification%20Pilot'], $variant, $url);
+        }
+    }
+
+    foreach ($candidates as $cand) {
+        if (strpos($cand, $base_url) === 0) {
+            $rel = ltrim(rawurldecode(substr($cand, strlen($base_url))), '/');
+            if (file_exists($base_dir . $rel)) {
+                return $cand;
+            }
+        }
+    }
+
+    // Fallback: strip size suffix (-768x432) and retry full original image
+    $no_size = preg_replace('/-\d+x\d+(?=\.(?:jpe?g|png|webp)$)/i', '', $url);
+    if ($no_size !== $url) {
+        foreach (['Learnerskart', 'LearnersKart', 'learnerskart'] as $variant) {
+            $cand = str_replace(['Certification Pilot', 'Certification%20Pilot'], $variant, $no_size);
+            if (strpos($cand, $base_url) === 0) {
+                $rel = ltrim(rawurldecode(substr($cand, strlen($base_url))), '/');
+                if (file_exists($base_dir . $rel)) {
+                    return $cand;
+                }
+            }
+        }
+    }
+
+    // Never return broken or course-cover images for blog articles
+    return '';
+}
+
+function cp_render_blog_thumb($bl) {
+    if (!empty($bl['img'])) {
+        return '<img src="' . esc_url($bl['img']) . '" alt="' . esc_attr($bl['title']) . '" loading="lazy" decoding="async" />';
+    }
+    // Clean editorial gradient graphic (zero course covers on blogs!)
+    return '<div style="width:100%;height:100%;background:linear-gradient(135deg,#2563eb 0%,#7c3aed 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#ffffff;">'
+         . '<span style="width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;">' . cp_svg('book') . '</span>'
+         . '<span style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;opacity:0.9;">' . esc_html($bl['cat']) . '</span>'
+         . '</div>';
+}
+
 function cp_blogs_fallback() {
     $base = home_url('/');
     return [
-        ['title' => 'Work Breakdown Structure (WBS) in Project Management: Guide & Examples', 'cat' => 'Project Management', 'date' => '2026-12-20', 'read' => '6 min read', 'excerpt' => 'Learn how to decompose complex projects into clear deliverables, avoid scope creep, and estimate timelines accurately.', 'url' => $base . 'blog/', 'img' => home_url('/wp-content/uploads/course_covers/pmp-v6.jpg')],
-        ['title' => 'AI in Project Management: 15 Ways Artificial Intelligence Is Changing the Profession in ' . wp_date('Y'), 'cat' => 'Project Management', 'date' => '2026-12-10', 'read' => '5 min read', 'excerpt' => 'Explore practical AI workflows for risk forecasting, sprint planning, status reporting, and executive stakeholder updates.', 'url' => $base . 'blog/', 'img' => home_url('/wp-content/uploads/course_covers/cpmai-banner.png')],
-        ['title' => 'PMP® Exam Changing: Everything Project Managers Must Know', 'cat' => 'Project Management', 'date' => '2026-11-28', 'read' => '6 min read', 'excerpt' => 'A complete breakdown of updated exam domains, question formats, and smart preparation strategies for first-attempt success.', 'url' => $base . 'blog/', 'img' => home_url('/wp-content/uploads/course_covers/pmp-v6.jpg')],
-        ['title' => 'Types of PMO in Project Management: Supportive, Controlling & Directive Explained', 'cat' => 'Project Management', 'date' => '2026-11-15', 'read' => '5 min read', 'excerpt' => 'Understand which PMO structure fits your organization and how to elevate portfolio visibility.', 'url' => $base . 'blog/', 'img' => home_url('/wp-content/uploads/course_covers/pgmp-v3.jpg')],
-        ['title' => 'PMP vs PgMP: Career Growth & Salary Comparison for Senior Project Managers', 'cat' => 'Project Management', 'date' => '2026-10-30', 'read' => '6 min read', 'excerpt' => 'Compare eligibility, strategic scope, exam investment, and long-term leadership compensation.', 'url' => $base . 'blog/', 'img' => home_url('/wp-content/uploads/course_covers/pgmp-v3.jpg')],
-        ['title' => 'PMP Certification vs CAPM Certification: What’s the Difference?', 'cat' => 'Project Management', 'date' => '2026-10-18', 'read' => '5 min read', 'excerpt' => 'Decide whether CAPM® or PMP® is the right next credential based on your experience level.', 'url' => $base . 'blog/', 'img' => home_url('/wp-content/uploads/course_covers/capm-v9.jpg')],
-        ['title' => 'PMP vs PRINCE2: Which Certification Is Better for Your Career?', 'cat' => 'Project Management', 'date' => '2026-10-02', 'read' => '6 min read', 'excerpt' => 'Compare methodology, regional employer demand, exam difficulty, and combined career value.', 'url' => $base . 'blog/', 'img' => home_url('/wp-content/uploads/course_covers/prince2-combo-v3.jpg')],
-        ['title' => 'Project Planning vs Project Scheduling: Key Differences', 'cat' => 'Project Management', 'date' => '2026-09-19', 'read' => '5 min read', 'excerpt' => 'Clarify the distinction between strategic planning and operational scheduling to keep deliveries on track.', 'url' => $base . 'blog/', 'img' => home_url('/wp-content/uploads/course_covers/rmp-v3.jpg')],
-        ['title' => 'Project Management Constraints: Complete Guide to Scope, Time, Cost & Beyond', 'cat' => 'Project Management', 'date' => '2026-09-04', 'read' => '5 min read', 'excerpt' => 'Balance the triple constraint plus quality, risk, and resources in real-world delivery.', 'url' => $base . 'blog/', 'img' => home_url('/wp-content/uploads/course_covers/lssgb-v3.jpg')],
-        ['title' => 'RACI Matrix: A Practical Framework to Eliminate Role Confusion', 'cat' => 'Project Management', 'date' => '2026-08-22', 'read' => '5 min read', 'excerpt' => 'Build clear accountability across cross-functional stakeholders with downloadable RACI best practices.', 'url' => $base . 'blog/', 'img' => home_url('/wp-content/uploads/course_covers/cbap-v3.jpg')],
-        ['title' => '10 Essential Soft Skills to Become a Successful Project Manager', 'cat' => 'Project Management', 'date' => '2026-08-09', 'read' => '5 min read', 'excerpt' => 'Sharpen leadership communication, negotiation, conflict resolution, and emotional intelligence.', 'url' => $base . 'blog/', 'img' => home_url('/wp-content/uploads/course_covers/pmi_acp-v3.jpg')],
+        ['title' => 'Work Breakdown Structure (WBS) in Project Management: Guide & Examples', 'cat' => 'Project Management', 'date' => 'Dec 20, 2026', 'read' => '6 min read', 'excerpt' => 'Learn how to decompose complex projects into clear deliverables, avoid scope creep, and estimate timelines accurately.', 'url' => $base . 'blog/', 'img' => ''],
+        ['title' => 'AI in Project Management: 15 Ways Artificial Intelligence Is Changing the Profession in ' . wp_date('Y'), 'cat' => 'Project Management', 'date' => 'Dec 10, 2026', 'read' => '5 min read', 'excerpt' => 'Explore practical AI workflows for risk forecasting, sprint planning, status reporting, and executive stakeholder updates.', 'url' => $base . 'blog/', 'img' => ''],
+        ['title' => 'PMP® Exam Changing: Everything Project Managers Must Know', 'cat' => 'Project Management', 'date' => 'Nov 28, 2026', 'read' => '6 min read', 'excerpt' => 'A complete breakdown of updated exam domains, question formats, and smart preparation strategies for first-attempt success.', 'url' => $base . 'blog/', 'img' => ''],
+        ['title' => 'Types of PMO in Project Management: Supportive, Controlling & Directive Explained', 'cat' => 'Project Management', 'date' => 'Nov 15, 2026', 'read' => '5 min read', 'excerpt' => 'Understand which PMO structure fits your organization and how to elevate portfolio visibility.', 'url' => $base . 'blog/', 'img' => ''],
+        ['title' => 'PMP vs PgMP: Career Growth & Salary Comparison for Senior Project Managers', 'cat' => 'Project Management', 'date' => 'Oct 30, 2026', 'read' => '6 min read', 'excerpt' => 'Compare eligibility, strategic scope, exam investment, and long-term leadership compensation.', 'url' => $base . 'blog/', 'img' => ''],
+        ['title' => 'PMP Certification vs CAPM Certification: What’s the Difference?', 'cat' => 'Project Management', 'date' => 'Oct 18, 2026', 'read' => '5 min read', 'excerpt' => 'Decide whether CAPM® or PMP® is the right next credential based on your experience level.', 'url' => $base . 'blog/', 'img' => ''],
+        ['title' => 'PMP vs PRINCE2: Which Certification Is Better for Your Career?', 'cat' => 'Project Management', 'date' => 'Oct 2, 2026', 'read' => '6 min read', 'excerpt' => 'Compare methodology, regional employer demand, exam difficulty, and combined career value.', 'url' => $base . 'blog/', 'img' => ''],
+        ['title' => 'Project Planning vs Project Scheduling: Key Differences', 'cat' => 'Project Management', 'date' => 'Sep 19, 2026', 'read' => '5 min read', 'excerpt' => 'Clarify the distinction between strategic planning and operational scheduling to keep deliveries on track.', 'url' => $base . 'blog/', 'img' => ''],
+        ['title' => 'Project Management Constraints: Complete Guide to Scope, Time, Cost & Beyond', 'cat' => 'Project Management', 'date' => 'Sep 4, 2026', 'read' => '5 min read', 'excerpt' => 'Balance the triple constraint plus quality, risk, and resources in real-world delivery.', 'url' => $base . 'blog/', 'img' => ''],
+        ['title' => 'RACI Matrix: A Practical Framework to Eliminate Role Confusion', 'cat' => 'Project Management', 'date' => 'Aug 22, 2026', 'read' => '5 min read', 'excerpt' => 'Build clear accountability across cross-functional stakeholders with practical RACI best practices.', 'url' => $base . 'blog/', 'img' => ''],
+        ['title' => '10 Essential Soft Skills to Become a Successful Project Manager', 'cat' => 'Project Management', 'date' => 'Aug 9, 2026', 'read' => '5 min read', 'excerpt' => 'Sharpen leadership communication, negotiation, conflict resolution, and emotional intelligence.', 'url' => $base . 'blog/', 'img' => ''],
     ];
 }
 
 function cp_get_blogs() {
-    $posts = get_posts(['numberposts' => 11, 'post_status' => 'publish', 'post_type' => 'post']);
+    $posts = get_posts(['numberposts' => 15, 'post_status' => 'publish', 'post_type' => 'post']);
     if (!$posts) {
         return cp_blogs_fallback();
     }
-    $fallback_imgs = [
-        home_url('/wp-content/uploads/course_covers/pmp-v6.jpg'),
-        home_url('/wp-content/uploads/course_covers/cpmai-banner.png'),
-        home_url('/wp-content/uploads/course_covers/capm-v9.jpg'),
-        home_url('/wp-content/uploads/course_covers/prince2-combo-v3.jpg'),
-        home_url('/wp-content/uploads/course_covers/lssgb-v3.jpg'),
-    ];
     $out = [];
-    foreach ($posts as $i => $p) {
-        $thumb = get_the_post_thumbnail_url($p->ID, 'medium_large');
-        // Repair broken filenames that had space corruption from legacy migration
-        if (!$thumb || strpos($thumb, 'Certification Pilot') !== false) {
-            $thumb = $fallback_imgs[$i % count($fallback_imgs)];
-        }
+    foreach ($posts as $p) {
+        $raw_thumb = get_the_post_thumbnail_url($p->ID, 'medium_large') ?: get_the_post_thumbnail_url($p->ID, 'full');
+        $thumb = cp_resolve_blog_image($raw_thumb);
+        $cats = get_the_category($p->ID);
+        $cat_name = (!empty($cats) && $cats[0]->name !== 'Uncategorized') ? $cats[0]->name : 'Project Management';
+        $words = str_word_count(wp_strip_all_tags($p->post_content));
+        $mins = max(3, min(15, (int) ceil($words / 220)));
         $excerpt = wp_strip_all_tags($p->post_excerpt ?: wp_trim_words($p->post_content, 22));
         $out[] = [
             'title'   => html_entity_decode(get_the_title($p->ID), ENT_QUOTES, 'UTF-8'),
-            'cat'     => 'Project Management',
+            'cat'     => $cat_name,
             'date'    => get_the_date('M j, Y', $p->ID),
-            'read'    => '5 min read',
+            'read'    => $mins . ' min read',
             'excerpt' => $excerpt,
             'url'     => get_permalink($p->ID),
             'img'     => $thumb,
@@ -721,7 +769,7 @@ function cp_page_home() {
           <?php foreach ($blogs as $bl): ?>
             <article class="cp-blog-card">
               <a class="cp-blog-thumb" href="<?php echo esc_url($bl['url']); ?>">
-                <img src="<?php echo esc_url($bl['img']); ?>" alt="<?php echo esc_attr($bl['title']); ?>" loading="lazy" />
+                <?php echo cp_render_blog_thumb($bl); ?>
               </a>
               <div class="cp-blog-body">
                 <div class="cp-blog-meta"><?php echo esc_html($bl['cat']); ?> &bull; <?php echo esc_html($bl['date']); ?> &bull; <?php echo esc_html($bl['read']); ?></div>
@@ -952,13 +1000,17 @@ function cp_page_courses() {
 function cp_page_blog() {
     $home  = home_url('/');
     $blogs = cp_get_blogs();
-    $cats  = ['All', 'Project Management', 'Agile & Scrum', 'Quality Management', 'Business Analysis', 'Cloud Computing'];
-    cp_render_layout_start('Blog & Knowledge Center — Certification Pilot', 'Expert articles, exam prep guides, and career insights on Project Management, Quality, and Agile.', 'blog'); ?>
+    $cat_counts = ['All' => count($blogs)];
+    foreach ($blogs as $bl) {
+        $cat_counts[$bl['cat']] = ($cat_counts[$bl['cat']] ?? 0) + 1;
+    }
+    $recent = array_slice($blogs, 0, 5);
+    cp_render_layout_start('Blog & Knowledge Center — Certification Pilot', 'Expert articles, exam prep guides, and career insights on Project Management, Quality, Business Analysis, and Agile.', 'blog'); ?>
     <section class="cp-page-hero">
       <div class="cp-container">
         <div class="cp-breadcrumb"><a href="<?php echo esc_url($home); ?>">Home</a> / <span>Blog</span></div>
         <h1 class="cp-h1" style="margin-bottom:6px;">Blog &amp; <span class="cp-grad-text">Knowledge Center</span></h1>
-        <p class="cp-lead">Actionable guides, certification comparisons, and leadership tips.</p>
+        <p class="cp-lead">Actionable guides, certification comparisons, and leadership insights — focused purely on real-world learning.</p>
       </div>
     </section>
     <section class="cp-section cp-section-soft" style="padding-top:38px;">
@@ -966,12 +1018,12 @@ function cp_page_blog() {
         <div class="cp-blogs-grid" style="grid-template-columns:repeat(2,1fr);" id="cpBlogList">
           <?php foreach ($blogs as $bl): ?>
             <article class="cp-blog-card" data-cat="<?php echo esc_attr($bl['cat']); ?>">
-              <a class="cp-blog-thumb" href="<?php echo esc_url($bl['url']); ?>"><img src="<?php echo esc_url($bl['img']); ?>" alt="<?php echo esc_attr($bl['title']); ?>" loading="lazy" /></a>
+              <a class="cp-blog-thumb" href="<?php echo esc_url($bl['url']); ?>"><?php echo cp_render_blog_thumb($bl); ?></a>
               <div class="cp-blog-body">
                 <div class="cp-blog-meta"><?php echo esc_html($bl['cat']); ?> &bull; <?php echo esc_html($bl['date']); ?> &bull; <?php echo esc_html($bl['read']); ?></div>
                 <h3><a href="<?php echo esc_url($bl['url']); ?>"><?php echo esc_html($bl['title']); ?></a></h3>
                 <p><?php echo esc_html($bl['excerpt']); ?></p>
-                <a class="cp-blog-more" href="<?php echo esc_url($bl['url']); ?>">Read More <?php echo cp_svg('arrow'); ?></a>
+                <a class="cp-blog-more" href="<?php echo esc_url($bl['url']); ?>">Read Article <?php echo cp_svg('arrow'); ?></a>
               </div>
             </article>
           <?php endforeach; ?>
@@ -979,15 +1031,16 @@ function cp_page_blog() {
         <aside class="cp-sidebar">
           <div class="cp-field"><label for="cpBlogSearch">Search Articles</label><input id="cpBlogSearch" class="cp-input" type="search" placeholder="Search topic..." /></div>
           <strong style="font-size:13.5px;color:var(--ink);display:block;margin:16px 0 8px;">Categories</strong>
-          <?php foreach ($cats as $i => $cat):
-              $cnt = ($cat === 'All' || $cat === 'Project Management') ? count($blogs) : 0;
-          ?>
-            <button type="button" class="cp-cat-btn <?php echo $i === 0 ? 'active' : ''; ?>" data-cat="<?php echo esc_attr($cat); ?>"><span><?php echo esc_html($cat); ?></span><span>(<?php echo $cnt; ?>)</span></button>
-          <?php endforeach; ?>
-          <div style="margin-top:22px;padding:20px;border-radius:14px;background:var(--grad);color:#fff;">
-            <strong style="display:block;font-size:16px;margin-bottom:6px;">Ready for Certification?</strong>
-            <p style="font-size:13px;opacity:0.92;margin:0 0 14px;">Join live instructor-led cohorts and fast-track your career.</p>
-            <a href="<?php echo esc_url($home . 'courses/'); ?>" class="cp-btn cp-btn-ghost-light cp-btn-sm" style="width:100%;">Explore Courses</a>
+          <?php $i = 0; foreach ($cat_counts as $cat => $cnt): ?>
+            <button type="button" class="cp-cat-btn <?php echo $i === 0 ? 'active' : ''; ?>" data-cat="<?php echo esc_attr($cat); ?>"><span><?php echo esc_html($cat); ?></span><span>(<?php echo (int) $cnt; ?>)</span></button>
+          <?php $i++; endforeach; ?>
+          <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border);">
+            <strong style="font-size:13.5px;color:var(--ink);display:block;margin-bottom:10px;">Recent Articles</strong>
+            <div style="display:grid;gap:10px;">
+              <?php foreach ($recent as $r): ?>
+                <a href="<?php echo esc_url($r['url']); ?>" style="font-size:13px;font-weight:600;color:var(--text);line-height:1.4;display:block;"><?php echo esc_html($r['title']); ?><span style="display:block;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:2px;"><?php echo esc_html($r['date']); ?></span></a>
+              <?php endforeach; ?>
+            </div>
           </div>
         </aside>
       </div>
