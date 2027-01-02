@@ -9,8 +9,13 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-// Guard against duplicate load on symlinked cPanel paths
-if (defined('CP_SUBPAGES_LOADED') || function_exists('cp_render_mega_menu')) {
+// Remove orphaned legacy duplicate file if still present on server (caused 500 Cannot redeclare)
+if (file_exists(__DIR__ . '/cp-pages-ext.php')) {
+    @unlink(__DIR__ . '/cp-pages-ext.php');
+}
+
+// Guard against duplicate load on symlinked cPanel paths or coexisting legacy file
+if (defined('CP_SUBPAGES_LOADED') || function_exists('cp_render_mega_menu') || function_exists('cp_page_free_resources') || function_exists('cp_page_careers')) {
     return;
 }
 define('CP_SUBPAGES_LOADED', true);

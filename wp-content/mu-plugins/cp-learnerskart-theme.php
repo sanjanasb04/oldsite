@@ -10,6 +10,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// Remove orphaned duplicate mu-plugin cp-pages-ext.php (caused 500 Cannot redeclare error)
+if (file_exists(__DIR__ . '/cp-pages-ext.php')) {
+    @unlink(__DIR__ . '/cp-pages-ext.php');
+}
+
 // Guard against duplicate load on symlinked cPanel paths (WordPress auto-loads cp-subpages.php from mu-plugins/)
 if (defined('CP_LK_THEME_LOADED')) {
     return;
