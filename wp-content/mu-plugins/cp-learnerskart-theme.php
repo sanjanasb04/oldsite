@@ -190,7 +190,7 @@ function cp_get_blogs() {
         $thumb = get_the_post_thumbnail_url($p->ID, 'medium_large');
         // Repair actual blog filenames corrupted with space during legacy brand replace (never show course covers in blogs!)
         if ($thumb) {
-            $thumb = str_replace(['-Certification Pilot-', '-Certification Pilot.'], ['-Learnerskart-', '-Learnerskart.'], $thumb);
+            $thumb = str_replace(['-Certification Pilot-', '-Certification Pilot.', '®'], ['-Learnerskart-', '-Learnerskart.', '%C2%AE'], $thumb);
         } else {
             $thumb = '';
         }
@@ -223,7 +223,7 @@ function cp_render_course_card($c, $idx = 0) {
     ob_start(); ?>
     <article class="cp-course-card" data-idx="<?php echo (int) $idx; ?>" data-cat="<?php echo esc_attr($c['cat']); ?>" data-title="<?php echo esc_attr($c['title']); ?>" data-desc="<?php echo esc_attr($c['desc']); ?>" data-price="<?php echo (float) $c['price']; ?>" data-students="<?php echo (int) $c['students']; ?>" data-rating="<?php echo (float) $c['rating']; ?>">
       <a class="cp-course-thumb" href="<?php echo esc_url($c['url']); ?>">
-        <img src="<?php echo esc_url($c['img']); ?>" alt="<?php echo esc_attr($c['title']); ?>" loading="lazy" decoding="async" />
+        <img src="<?php echo esc_url($c['img']); ?>" alt="<?php echo esc_attr($c['title']); ?>" loading="<?php echo $idx < 6 ? 'eager' : 'lazy'; ?>" decoding="async" />
       </a>
       <div class="cp-course-body">
         <div class="cp-course-rating"><?php echo cp_stars(5); ?> <strong><?php echo esc_html($c['rating']); ?></strong> <span>(<?php echo (int) $c['reviews']; ?>)</span></div>
@@ -240,7 +240,7 @@ function cp_render_course_card($c, $idx = 0) {
             <span class="cp-price-old" data-inr="<?php echo (int) $c['mrp']; ?>">₹<?php echo number_format($c['mrp']); ?></span>
           </div>
           <div class="cp-course-btns">
-            <button type="button" class="cp-icon-btn" style="width:34px;height:34px;" data-add-cart="<?php echo esc_attr($c['slug']); ?>" aria-label="Add to cart" title="Add to cart"><?php echo cp_svg('cart'); ?></button>
+            <button type="button" class="cp-icon-btn" data-add-cart="<?php echo esc_attr($c['slug']); ?>" aria-label="Add to cart" title="Add to cart"><?php echo cp_svg('cart'); ?></button>
             <a href="<?php echo esc_url($c['url']); ?>" class="cp-btn cp-btn-primary cp-btn-sm">Details <?php echo cp_svg('arrow'); ?></a>
           </div>
         </div>
@@ -340,12 +340,12 @@ function cp_render_layout_start($title, $desc, $active = 'home') {
     <a href="<?php echo esc_url($home); ?>">Home</a>
     <a href="<?php echo esc_url($home . 'about-us/'); ?>">About Us</a>
     <a href="<?php echo esc_url($home . 'free-resources/'); ?>">Free Resources</a>
-    <a href="<?php echo esc_url($home . 'alumni-offers/'); ?>">Special Discounts</a>
+    <a href="<?php echo esc_url($home . 'discounts/alumni/'); ?>">Special Discounts</a>
     <div class="cp-drawer-sub">
-      <a href="<?php echo esc_url($home . 'alumni-offers/'); ?>">Alumni Offers</a>
-      <a href="<?php echo esc_url($home . 'students-discount/'); ?>">Students Discount</a>
-      <a href="<?php echo esc_url($home . 'unemployed-discount/'); ?>">Unemployed Discount</a>
-      <a href="<?php echo esc_url($home . 'veterans-military-discount/'); ?>">Veterans &amp; Military</a>
+      <a href="<?php echo esc_url($home . 'discounts/alumni/'); ?>">Alumni Offers</a>
+      <a href="<?php echo esc_url($home . 'discounts/students/'); ?>">Students Discount</a>
+      <a href="<?php echo esc_url($home . 'discounts/unemployed/'); ?>">Unemployed Discount</a>
+      <a href="<?php echo esc_url($home . 'discounts/veterans/'); ?>">Veterans &amp; Military</a>
     </div>
     <a href="<?php echo esc_url($home . 'blog/'); ?>">Blogs</a>
     <a href="<?php echo esc_url($home . 'careers/'); ?>">PM Career Hub</a>
@@ -525,7 +525,7 @@ function cp_page_home() {
       <div class="cp-container cp-hero-grid">
         <div>
           <h1 class="cp-hero-quote">&ldquo;Certification is a key to learners' success&rdquo;</h1>
-          <p class="cp-lead" style="font-size:17px;max-width:540px;">Empower yourself with globally recognized professional certifications. Join over 18,000+ successful professionals who transformed their careers with Certification Pilot.</p>
+          <p class="cp-lead">Empower yourself with globally recognized professional certifications. Join over 18,000+ successful professionals who transformed their careers with Certification Pilot.</p>
           <div class="cp-hero-actions">
             <a href="<?php echo esc_url($home . 'courses/'); ?>" class="cp-btn cp-btn-primary">Explore Courses <?php echo cp_svg('arrow'); ?></a>
             <a href="<?php echo esc_url($home . 'about-us/'); ?>" class="cp-btn cp-btn-outline">Learn More</a>
@@ -690,7 +690,7 @@ function cp_page_home() {
           <h2 class="cp-h2">Our Alumni Work at <span class="cp-grad-text">Leading Global Brands</span></h2>
           <p class="cp-lead">Certification Pilot empowers professionals inside the world's most innovative organizations.</p>
         </div>
-        <div class="cp-partners-row">
+        <div class="cp-employers-grid">
           <?php foreach (['Google', 'Microsoft', 'IBM', 'JPMorgan', 'Bank of America', 'Deloitte', 'Amazon', 'Accenture', 'Infosys', 'Home Depot', 'Kroger', 'Coca-Cola'] as $b): ?>
             <span class="cp-partner-pill"><?php echo esc_html($b); ?></span>
           <?php endforeach; ?>
@@ -827,8 +827,10 @@ function cp_page_home() {
         </div>
         <?php foreach (['Project Management', 'Quality Management', 'Business Analysis', 'Agile'] as $i => $tc):
             $subset = array_values(array_filter($courses, function($x) use ($tc) { return $x['cat'] === $tc; }));
+            $cnt = count($subset);
+            $cols_cls = ($cnt === 2) ? ' cols-2' : (($cnt === 3 || $cnt >= 5) ? ' cols-3' : '');
         ?>
-          <div class="cp-tracks-grid" data-tab-panel="tracks" data-tab-id="<?php echo esc_attr($tc); ?>" style="<?php echo $i === 0 ? '' : 'display:none;'; ?>">
+          <div class="cp-tracks-grid<?php echo $cols_cls; ?>" data-tab-panel="tracks" data-tab-id="<?php echo esc_attr($tc); ?>" style="<?php echo $i === 0 ? '' : 'display:none;'; ?>">
             <?php foreach ($subset as $sc): ?>
               <div class="cp-track-card">
                 <h4><?php echo esc_html($sc['title']); ?></h4>
@@ -1020,7 +1022,7 @@ function cp_page_blog() {
     </section>
     <section class="cp-section cp-section-soft" style="padding-top:38px;">
       <div class="cp-container cp-blog-layout">
-        <div class="cp-blogs-grid" style="grid-template-columns:repeat(2,1fr);" id="cpBlogList">
+        <div class="cp-blog-grid-2" id="cpBlogList">
           <?php foreach ($blogs as $bl): ?>
             <article class="cp-blog-card" data-cat="<?php echo esc_attr($bl['cat']); ?>">
               <a class="cp-blog-thumb" href="<?php echo esc_url($bl['url']); ?>"><?php echo cp_render_blog_thumb($bl); ?></a>
@@ -1043,7 +1045,7 @@ function cp_page_blog() {
             <strong style="font-size:13.5px;color:var(--ink);display:block;margin-bottom:12px;">Popular Articles</strong>
             <div style="display:grid;gap:12px;">
               <?php foreach ($popular as $pp): ?>
-                <a href="<?php echo esc_url($pp['url']); ?>" style="display:block;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-soft);transition:all 0.18s ease;">
+                <a class="cp-pop-article" href="<?php echo esc_url($pp['url']); ?>">
                   <strong style="display:block;font-size:13px;line-height:1.35;color:var(--ink);margin-bottom:3px;"><?php echo esc_html($pp['title']); ?></strong>
                   <span style="font-size:11.5px;color:var(--muted);"><?php echo esc_html($pp['date']); ?> &bull; <?php echo esc_html($pp['read']); ?></span>
                 </a>
@@ -1147,7 +1149,7 @@ function cp_page_faqs() {
         'Certification' => [['Are training hours accepted for PMI® PDUs/contact hours?', 'Yes, our PMP®, CAPM®, PgMP®, PMI-ACP®, and PMI-RMP® courses meet official contact-hour requirements.'], ['What if I need to reschedule my batch?', 'You can reschedule to an upcoming cohort according to our flexible Rescheduling Policy.']],
         'Technical'     => [['What device do I need for live classes?', 'Any laptop, tablet, or desktop with a modern browser and stable internet connection works smoothly.']],
     ];
-    cp_render_layout_start('FAQs — Certification Pilot', 'Answers to frequently asked questions about courses, payments, exams, and support.', 'home'); ?>
+    cp_render_layout_start('FAQs — Certification Pilot', 'Answers to frequently asked questions about courses, payments, exams, and support.', 'faqs'); ?>
     <section class="cp-page-hero"><div class="cp-container" style="text-align:center;"><h1 class="cp-h1">Frequently Asked <span class="cp-grad-text">Questions</span></h1><p class="cp-lead">Everything you need to know before starting your certification journey.</p></div></section>
     <section class="cp-section cp-section-soft">
       <div class="cp-container">
@@ -1231,7 +1233,7 @@ add_action('template_redirect', function() {
     if ($path === 'contact' || $path === 'contact-us') {
         status_header(200); cp_page_contact(); exit;
     }
-    if ($path === 'faqs') {
+    if ($path === 'faqs' || $path === 'faq') {
         status_header(200); cp_page_faqs(); exit;
     }
     if ($path === 'free-resources') {

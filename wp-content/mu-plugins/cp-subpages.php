@@ -256,7 +256,7 @@ function cp_page_free_resources() {
     </div>
 
     <div class="cp-metric-grid">
-      <div class="cp-metric-card"><span>Exam Fee</span><strong>₹35,417</strong><span>Members / ₹56,250 Non</span></div>
+      <div class="cp-metric-card"><span>Exam Fee</span><strong>₹35,417</strong><span>₹56,250 non-member</span></div>
       <div class="cp-metric-card"><span>Duration</span><strong>230 Mins</strong><span>180 Qs &bull; 2 Breaks</span></div>
       <div class="cp-metric-card"><span>Validity</span><strong>3 Years</strong><span>From passing date</span></div>
       <div class="cp-metric-card"><span>Renewal</span><strong>60 PDUs</strong><span>Every 3 years</span></div>
@@ -342,7 +342,7 @@ function cp_page_fr_renewal() {
       </div>
     </div>
     <h3 class="cp-h3">The PMI Talent Triangle&reg;</h3>
-    <div class="cp-values-grid" style="margin:14px 0 22px;">
+    <div class="cp-res-grid-3" style="margin:14px 0 22px;">
       <div class="cp-value-card"><div><h3>Ways of Working</h3><p>Technical PM, predictive, agile &amp; hybrid methods.</p></div></div>
       <div class="cp-value-card"><div><h3>Power Skills</h3><p>Leadership, communication &amp; collaborative influence.</p></div></div>
       <div class="cp-value-card"><div><h3>Business Acumen</h3><p>Strategy, alignment &amp; organizational value delivery.</p></div></div>
@@ -369,12 +369,12 @@ function cp_page_fr_success_guide() {
       <div class="cp-metric-card"><span>Approach Mix</span><strong>50 / 50</strong><span>Agile / Predictive-Hybrid</span></div>
     </div>
     <h3 class="cp-h3">Exam Domains &amp; 12-Week Study Plan</h3>
-    <div class="cp-values-grid" style="margin:14px 0 22px;">
+    <div class="cp-res-grid-3" style="margin:14px 0 22px;">
       <div class="cp-value-card"><div><h3>People Domain — 33%</h3><p>Leading teams, conflict resolution &amp; stakeholder engagement.</p></div></div>
       <div class="cp-value-card"><div><h3>Process Domain — 41%</h3><p>Planning, executing, risk, quality &amp; hybrid delivery.</p></div></div>
       <div class="cp-value-card"><div><h3>Business Env — 26%</h3><p>Compliance, value delivery &amp; strategic alignment.</p></div></div>
     </div>
-    <div class="cp-values-grid" style="margin-bottom:24px;">
+    <div class="cp-res-grid-3" style="margin-bottom:24px;">
       <?php foreach ([
           ['Weeks 1–2', 'PM Foundations & core terminology'],
           ['Weeks 3–4', 'People Domain & team leadership'],
@@ -492,7 +492,7 @@ function cp_page_careers() {
           <span class="cp-eyebrow">Open Positions</span>
           <h2 class="cp-h2">Explore PM Roles &amp; <span class="cp-grad-text">Career Opportunities</span></h2>
         </div>
-        <div class="cp-card-box" style="padding:18px;margin-bottom:24px;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:12px;">
+        <div class="cp-card-box cp-job-filters">
           <input id="cpJobSearch" class="cp-input" type="search" placeholder="Search by role, PMP, Scrum, city..." />
           <select id="cpJobMode" class="cp-select"><option value="All">All Work Modes</option><option value="Remote">Remote</option><option value="Hybrid">Hybrid</option></select>
           <select id="cpJobLoc" class="cp-select"><option value="All">All Locations</option><option value="Bengaluru">Bengaluru</option><option value="Mumbai">Mumbai</option><option value="Remote">Remote</option></select>
@@ -509,7 +509,7 @@ function cp_page_careers() {
               <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink);font-weight:600;">
                 <span><?php echo esc_html($j[2]); ?></span><span>&bull; <?php echo esc_html($j[3]); ?></span>
               </div>
-              <div style="margin-top:6px;"><a class="cp-btn cp-btn-primary cp-btn-sm" href="<?php echo esc_url($home . 'contact/'); ?>">Apply / Refer <?php echo cp_svg('arrow'); ?></a></div>
+              <div class="cp-job-foot"><a class="cp-btn cp-btn-primary cp-btn-sm" href="<?php echo esc_url($home . 'contact/'); ?>">Apply / Refer <?php echo cp_svg('arrow'); ?></a></div>
             </div>
           <?php endforeach; ?>
         </div>
