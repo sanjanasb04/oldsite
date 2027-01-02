@@ -224,7 +224,6 @@ function cp_render_course_card($c, $idx = 0) {
     <article class="cp-course-card" data-idx="<?php echo (int) $idx; ?>" data-cat="<?php echo esc_attr($c['cat']); ?>" data-title="<?php echo esc_attr($c['title']); ?>" data-desc="<?php echo esc_attr($c['desc']); ?>" data-price="<?php echo (float) $c['price']; ?>" data-students="<?php echo (int) $c['students']; ?>" data-rating="<?php echo (float) $c['rating']; ?>">
       <a class="cp-course-thumb" href="<?php echo esc_url($c['url']); ?>">
         <img src="<?php echo esc_url($c['img']); ?>" alt="<?php echo esc_attr($c['title']); ?>" loading="lazy" decoding="async" />
-        <span class="cp-course-cat"><?php echo esc_html($c['cat']); ?></span>
       </a>
       <div class="cp-course-body">
         <div class="cp-course-rating"><?php echo cp_stars(5); ?> <strong><?php echo esc_html($c['rating']); ?></strong> <span>(<?php echo (int) $c['reviews']; ?>)</span></div>
@@ -287,7 +286,7 @@ function cp_render_layout_start($title, $desc, $active = 'home') {
   <header class="cp-header">
     <div class="cp-header-inner">
       <a class="cp-logo" href="<?php echo esc_url($home); ?>" aria-label="Certification Pilot Home">
-        <img src="<?php echo esc_url($logo); ?>" alt="Certification Pilot" width="210" height="48" />
+        <img src="<?php echo esc_url($logo); ?>" alt="Certification Pilot" width="260" height="68" />
       </a>
 
       <nav class="cp-nav" aria-label="Primary Navigation">
