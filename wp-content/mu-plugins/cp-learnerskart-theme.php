@@ -475,10 +475,7 @@ function cp_page_home() {
     <section class="cp-hero">
       <div class="cp-container cp-hero-grid">
         <div>
-          <span class="cp-eyebrow"><?php echo cp_svg('sparkle'); ?> Transform Your Career to Next Level</span>
-          <h1 class="cp-h1">Learn, Certify, <span class="cp-grad-text">Lead with Confidence</span></h1>
-          <p class="cp-hero-quote">&ldquo;Certification is a key to learners' success&rdquo;</p>
-          <p class="cp-lead">Empower yourself with globally recognized professional certifications. Join over 18,000+ successful professionals who transformed their careers with Certification Pilot.</p>
+          <h1 class="cp-h1">&ldquo;Certification is a key to <span class="cp-grad-text">learners' success</span>&rdquo;</h1>
           <div class="cp-hero-actions">
             <a href="<?php echo esc_url($home . 'courses/'); ?>" class="cp-btn cp-btn-primary">Explore Courses <?php echo cp_svg('arrow'); ?></a>
             <a href="<?php echo esc_url($home . 'about-us/'); ?>" class="cp-btn cp-btn-outline">Learn More</a>

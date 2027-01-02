@@ -307,9 +307,7 @@ add_action('template_redirect', function() {
         );
         $html = str_replace(
             '<h1 class="title">"Certification is a key to learners\' success" </h1>',
-            '<div class="cp-hero-eyebrow">&#9733; Global Professional Certifications</div>'
-            . '<h1 class="title">&ldquo;Certification is a key to <span class="cp-hero-highlight">learners\' success</span>&rdquo;</h1>'
-            . '<p class="cp-hero-subcopy">Join 18,000+ certified professionals across PMP&reg;, CAPM&reg;, PRINCE2&reg;, Lean Six Sigma &amp; Agile with live instructor-led training.</p>',
+            '<h1 class="title">&ldquo;Certification is a key to <span class="cp-hero-highlight">learners\' success</span>&rdquo;</h1>',
             $html
         );
         $html = preg_replace(
