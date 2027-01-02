@@ -7,18 +7,18 @@
    ========================================================================== */
 
 :root {
-  --c1: #1d4ed8;
-  --c2: #22d3ee;
-  --c1d: #020617;
-  --c2d: #0891b2;
-  --grad: linear-gradient(135deg, #020617 8%, #1d4ed8 50%, #22d3ee 92%);
-  --grad-h: linear-gradient(135deg, #020617 8%, #1d4ed8 50%, #22d3ee 92%);
-  --grad-hover: linear-gradient(135deg, #020617 4%, #1e40af 48%, #06b6d4 96%);
-  --grad-soft: linear-gradient(135deg, rgba(2, 6, 23, 0.06) 8%, rgba(29, 78, 216, 0.1) 50%, rgba(34, 211, 238, 0.14) 92%);
-  --grad-tint: linear-gradient(135deg, #f8fafc 8%, #eff6ff 50%, #ecfeff 92%);
-  --glow: 0 8px 22px -4px rgba(29, 78, 216, 0.38);
-  --glow-lg: 0 14px 32px -6px rgba(34, 211, 238, 0.36);
-  --ring: 0 0 0 3px rgba(34, 211, 238, 0.32);
+  --c1: #020a12;
+  --c2: #020a12;
+  --c1d: #0b1826;
+  --c2d: #0b1826;
+  --grad: #020a12;
+  --grad-h: #020a12;
+  --grad-hover: #0b1826;
+  --grad-soft: rgba(2, 10, 18, 0.06);
+  --grad-tint: #f4f6f8;
+  --glow: 0 8px 22px -4px rgba(2, 10, 18, 0.28);
+  --glow-lg: 0 14px 30px -6px rgba(2, 10, 18, 0.36);
+  --ring: 0 0 0 3px rgba(2, 10, 18, 0.2);
 
   --ink: #0f172a;
   --text: #334155;
@@ -928,7 +928,7 @@ button, input, select, textarea { font-family: inherit; }
 .cp-editorial-cover {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, #020617 8%, #1d4ed8 50%, #22d3ee 92%);
+  background: #020a12;
   color: #ffffff;
   display: flex;
   flex-direction: column;

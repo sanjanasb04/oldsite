@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Certification Pilot — LearnersKart-Structured Fast Frontend
- * Description: Clean, blazing-fast, two-color gradient (#020617 8% -> #1D4ED8 50% -> #22D3EE 92%) templates matching LearnersKart's structure and content across Home, About, Courses, Blogs, Contact, FAQs, Discounts & Policies — branded 100% as Certification Pilot.
+ * Description: Clean, blazing-fast, two-color gradient (#020a12) templates matching LearnersKart's structure and content across Home, About, Courses, Blogs, Contact, FAQs, Discounts & Policies — branded 100% as Certification Pilot.
  * Version: 1.0.0
  * Author: Antigravity
  */
@@ -435,7 +435,7 @@ function cp_render_layout_end() {
           <div class="cp-footer-contact-lbl">USA Office</div>
           <p>+1 (307)-998-3816</p>
           <p>Certification Pilot Americas LLC, 30 N Gould St Ste R, Sheridan, WY 82801</p>
-          <p style="margin-top:8px;"><a href="mailto:info@certificationpilot.com" style="color:#22d3ee;">info@certificationpilot.com</a></p>
+          <p style="margin-top:8px;"><a href="mailto:info@certificationpilot.com" style="color:#e2e8f0;">info@certificationpilot.com</a></p>
         </div>
       </div>
 
@@ -455,7 +455,7 @@ function cp_render_layout_end() {
           </div>
           <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" />
           <button type="submit" class="cp-btn cp-btn-primary cp-btn-sm">Subscribe</button>
-          <span id="cpNewsMsg" style="font-size:12.5px;color:#22d3ee;width:100%;"></span>
+          <span id="cpNewsMsg" style="font-size:12.5px;color:#e2e8f0;width:100%;"></span>
         </form>
       </div>
     </div>

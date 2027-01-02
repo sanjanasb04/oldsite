@@ -128,7 +128,7 @@
       }
       updateCartUI();
       this.setAttribute('title', 'Added to Cart');
-      this.style.background = 'linear-gradient(135deg, #020617 8%, #1d4ed8 50%, #22d3ee 92%)';
+      this.style.background = '#020a12';
       this.style.color = '#fff';
       this.style.borderColor = 'transparent';
     });

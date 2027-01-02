@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Antigravity Site Autopilot, Performance & Brand Optimizer
- * Description: Two-color gradient UI system (#020617 8% -> #1D4ED8 50% -> #22D3EE 92%), icon buttons, broken link/asset/font fixes, dynamic year coupon & speed optimizer.
+ * Description: Two-color gradient UI system (#020a12), icon buttons, broken link/asset/font fixes, dynamic year coupon & speed optimizer.
  * Version: 6.0.0
  * Author: Antigravity
  */
@@ -178,8 +178,8 @@ add_action('template_redirect', function() {
             1
         );
 
-        // 7b. Crisp inline 5-star SVG using strict two-color gradient (#020617 8% -> #1D4ED8 50% -> #22D3EE 92%) replacing broken eduma.instawp.xyz/Rate.svg
-        $stars_svg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='16' viewBox='0 0 90 16'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23020617'/%3E%3Cstop offset='50%25' stop-color='%231D4ED8'/%3E%3Cstop offset='92%25' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M8 0l2.4 4.9 5.4.8-3.9 3.8.9 5.4L8 12.3l-4.8 2.6.9-5.4L.2 5.7l5.4-.8zM26 0l2.4 4.9 5.4.8-3.9 3.8.9 5.4L26 12.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8zM44 0l2.4 4.9 5.4.8-3.9 3.8.9 5.4L44 12.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8zM62 0l2.4 4.9 5.4.8-3.9 3.8.9 5.4L62 12.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8zM80 0l2.4 4.9 5.4.8-3.9 3.8.9 5.4L80 12.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z'/%3E%3C/svg%3E";
+        // 7b. Crisp inline 5-star SVG using strict two-color gradient (#020a12) replacing broken eduma.instawp.xyz/Rate.svg
+        $stars_svg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='16' viewBox='0 0 90 16'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23020a12'/%3E%3Cstop offset='100%25' stop-color='%23020a12'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M8 0l2.4 4.9 5.4.8-3.9 3.8.9 5.4L8 12.3l-4.8 2.6.9-5.4L.2 5.7l5.4-.8zM26 0l2.4 4.9 5.4.8-3.9 3.8.9 5.4L26 12.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8zM44 0l2.4 4.9 5.4.8-3.9 3.8.9 5.4L44 12.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8zM62 0l2.4 4.9 5.4.8-3.9 3.8.9 5.4L62 12.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8zM80 0l2.4 4.9 5.4.8-3.9 3.8.9 5.4L80 12.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z'/%3E%3C/svg%3E";
 
         // 7c. Direct targeted path & asset fixes (NO blind global brand str_replace that breaks URLs/filenames!)
         $direct_replacements = [
@@ -306,7 +306,7 @@ add_action('template_redirect', function() {
         );
         $html = str_replace(
             '<h1 class="title">"Certification is a key to learners\' success" </h1>',
-            '<h1 class="title" style="position:relative;padding-left:20px;font-style:italic;border-left:5px solid #1d4ed8;">"Certification is a key to learners\' success"</h1>'
+            '<h1 class="title" style="position:relative;padding-left:20px;font-style:italic;border-left:5px solid #020a12;">"Certification is a key to learners\' success"</h1>'
             . '<p style="font-size:17px;color:#475569;line-height:1.65;max-width:540px;margin:14px 0 24px;">Empower yourself with globally recognized professional certifications. Join over 18,000+ successful professionals who transformed their careers with Certification Pilot.</p>',
             $html
         );
@@ -496,13 +496,13 @@ add_shortcode('cp_course_catalog', function($atts) {
                 <div class="cp-card" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(15, 23, 42, 0.05);display:flex;flex-direction:column;transition:transform 0.25s ease, box-shadow 0.25s ease;">
                     <div style="position:relative;width:100%;padding-top:56.25%;overflow:hidden;background:#f8fafc;">
                         <img src="<?php echo esc_url($c['cover']); ?>" alt="<?php echo esc_attr($c['title']); ?>" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;transition:transform 0.3s ease;" loading="lazy" />
-                        <span style="position:absolute;top:12px;left:12px;background:linear-gradient(135deg, #020617 8%, #1d4ed8 50%, #22d3ee 92%);color:#fff;font-size:11px;font-weight:700;padding:4px 11px;border-radius:9999px;text-transform:uppercase;letter-spacing:0.5px;box-shadow:0 4px 12px rgba(79,70,229,0.3);"><?php echo esc_html($c['badge']); ?></span>
+                        <span style="position:absolute;top:12px;left:12px;background:#020a12;color:#fff;font-size:11px;font-weight:700;padding:4px 11px;border-radius:9999px;text-transform:uppercase;letter-spacing:0.5px;box-shadow:0 4px 12px rgba(79,70,229,0.3);"><?php echo esc_html($c['badge']); ?></span>
                     </div>
                     <div style="padding:20px;display:flex;flex-direction:column;flex-grow:1;">
-                        <span style="font-size:12px;font-weight:700;color:#1d4ed8;text-transform:uppercase;margin-bottom:6px;letter-spacing:0.04em;"><?php echo esc_html($c['category']); ?></span>
+                        <span style="font-size:12px;font-weight:700;color:#020a12;text-transform:uppercase;margin-bottom:6px;letter-spacing:0.04em;"><?php echo esc_html($c['category']); ?></span>
                         <h3 style="font-size:17px;font-weight:700;color:#0f172a;line-height:1.35;margin:0 0 8px;min-height:46px;"><?php echo esc_html($c['title']); ?></h3>
                         <p style="font-size:13px;color:#64748b;line-height:1.5;margin:0 0 16px;flex-grow:1;"><?php echo esc_html($c['desc']); ?></p>
-                        <a href="<?php echo esc_url($c['url']); ?>" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg, #020617 8%, #1d4ed8 50%, #22d3ee 92%);color:#ffffff;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:12px;text-decoration:none;box-shadow:0 6px 16px rgba(79,70,229,0.28);transition:transform 0.2s ease, box-shadow 0.2s ease;">View Course &amp; Schedule &rarr;</a>
+                        <a href="<?php echo esc_url($c['url']); ?>" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#020a12;color:#ffffff;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:12px;text-decoration:none;box-shadow:0 6px 16px rgba(79,70,229,0.28);transition:transform 0.2s ease, box-shadow 0.2s ease;">View Course &amp; Schedule &rarr;</a>
                     </div>
                 </div>
             <?php endforeach; ?>

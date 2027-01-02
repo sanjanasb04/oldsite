@@ -6,14 +6,14 @@
 
 :root {
   /* Strict Two-Color Brand System */
-  --cp-c1: #1d4ed8;
-  --cp-c2: #22d3ee;
+  --cp-c1: #020a12;
+  --cp-c2: #020a12;
   --cp-c1-dark: #020617;
   --cp-c2-dark: #0891b2;
-  --cp-grad: linear-gradient(135deg, #020617 8%, #1d4ed8 50%, #22d3ee 92%);
-  --cp-grad-h: linear-gradient(135deg, #020617 8%, #1d4ed8 50%, #22d3ee 92%);
-  --cp-grad-hover: linear-gradient(135deg, #020617 4%, #1e40af 48%, #06b6d4 96%);
-  --cp-grad-soft: linear-gradient(135deg, rgba(2, 6, 23, 0.06) 8%, rgba(29, 78, 216, 0.1) 50%, rgba(34, 211, 238, 0.14) 92%);
+  --cp-grad: #020a12;
+  --cp-grad-h: #020a12;
+  --cp-grad-hover: #0b1826;
+  --cp-grad-soft: rgba(2, 10, 18, 0.06);
   --cp-grad-glow: 0 8px 22px -4px rgba(29, 78, 216, 0.36);
   --cp-grad-glow-lg: 0 14px 30px -6px rgba(29, 78, 216, 0.44);
   --cp-ring: 0 0 0 3px rgba(29, 78, 216, 0.22);
